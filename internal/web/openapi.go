@@ -29,7 +29,7 @@ var openapiJSON []byte
 func apiSchemaRoots() []any {
 	return []any{apiErrorJSON{}, apiOKJSON{}, apiStatusJSON{}, apiProgramListJSON{}, apiProgramJSON{},
 		apiProgramListV2JSON{}, apiProgramV2JSON{}, apiStatsListJSON{},
-		apiTargetListJSON{}, apiChangeListJSON{}, apiDisclosedListJSON{}, apiHostMatchJSON{}, apiBulkMatchJSON{},
+		apiTargetListJSON{}, apiChangeListJSON{}, apiDisclosedListJSON{}, apiPaidListJSON{}, apiHostMatchJSON{}, apiBulkMatchJSON{},
 		apiStatsOverviewJSON{}, apiStatsPlatformJSON{}, apiBoardJSON{}, apiMyReportListJSON{}, apiReportsAnalyticsJSON{}}
 }
 

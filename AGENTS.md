@@ -185,6 +185,12 @@ to the container. If you couldn't run something, say so.
 - Small files: split by topic before about 500 lines. Build anything two
   pages need once (a partial in `templates/partials/`, a shared script, a
   stylesheet in `static/css/`, joined in name order).
+- Keep pages consistent: a new page or table matches its nearest existing
+  sibling (columns, their order, header names and widths, cell markup for
+  amounts, dates and severity chips with their colours, quick links, sort
+  links, filter rail, narrow-screen cards). Share the sibling's classes and
+  partials instead of new ones, and compare the two side by side in a
+  browser; any difference needs a reason.
 - No package-level mutable state and no `init()` side effects beyond
   registering migrations and templates; dependencies come in through
   constructors.

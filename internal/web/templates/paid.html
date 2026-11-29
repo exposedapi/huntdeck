@@ -1,0 +1,50 @@
+{{define "content"}}{{with .Data}}
+<div class="plist">
+{{template "rail" .RailView}}
+
+<section class="panel ptable">
+  <div class="activef">
+    <span class="total">{{num .Pager.Total}} {{plural .Pager.Total "report" "reports"}}</span>
+    <span class="what">paid{{with .Sum}} <span title="{{$.Data.SumFull}}{{if $.Data.Hidden}}, and {{num $.Data.Hidden}} {{plural $.Data.Hidden "bounty" "bounties"}} whose amount isn't shown{{end}}">{{.}}</span> in all{{end}}
+      {{- if not .Filter.Platform}} on HackerOne and Bugcrowd{{end}}{{if not .Filter.DisclosedOnly}}, disclosed or not{{end}}</span>
+    {{template "pills" .}}
+    <span class="quick">
+      <a class="qv{{if eq .Filter.Sort "new"}} on{{end}}" href="{{.SortURL "new"}}">Newest</a>
+      <a class="qv{{if eq .Filter.Sort "bounty"}} on{{end}}" href="{{.SortURL "bounty"}}">Biggest bounties</a>
+      <a class="qv{{if eq .Filter.Sort "took"}} on{{end}}" href="{{.SortURL "took"}}">Took longest</a>
+    </span>
+  </div>
+{{if .Rows}}
+  <div class="table-wrap">
+  <table class="fixed flist dlist paylist cards">
+    <thead><tr>
+      <th class="c-prog">Program</th>
+      <th class="c-report">Report</th>
+      <th class="c-sev" title="Bugcrowd's priorities as severities: P1 critical, P2 high, P3 medium, P4 low, P5 none">Severity</th>
+      <th class="c-bounty num"><a class="sort{{if eq .Filter.Sort "bounty"}} on{{end}}" href="{{.SortURL "bounty"}}">Bounty</a></th>
+      <th class="c-took num"><a class="sort{{if eq .Filter.Sort "took"}} on{{end}}" href="{{.SortURL "took"}}" title="Days from submission to resolved (HackerOne) or accepted (Bugcrowd). A program that pays at triage paid sooner">Took</a></th>
+      <th class="c-date"><a class="sort{{if eq .Filter.Sort "new"}} on{{end}}" href="{{.SortURL "new"}}" title="Resolved, or the bounty awarded after it (HackerOne); accepted (Bugcrowd). A program that pays at triage paid sooner">Paid</a></th>
+    </tr></thead>
+    <tbody>
+    {{range .Rows}}{{$r := .}}
+      <tr{{if .Disclosed}}{{with httpURL .URL}} data-href="{{.}}" data-ext{{end}}{{else if $.Data.SourceURL .}} data-href="{{$.Data.SourceURL .}}" data-ext{{else}} data-href="/programs/{{.Program.Platform}}/{{.Program.Handle}}?tab=stats"{{end}}>
+        <td class="c-prog">{{template "pname" (plink .Program "?tab=stats")}}</td>
+        <td class="c-report"{{if .Disclosed}} title="{{.Title}}{{with .Reporter}}&#10;by {{.}}{{end}}"{{end}}>{{if .Disclosed}}<a class="link" href="{{.URL}}" target="_blank" rel="noopener noreferrer nofollow">{{.Title}}</a>{{else if $.Data.SourceURL .}}<a class="link" href="{{$.Data.SourceURL $r}}" target="_blank" rel="noopener noreferrer nofollow" title="Not disclosed: the platform shows the bounty, not the report. Opens {{$.Data.SourceName $r}}">Not disclosed</a>{{else}}<span class="muted" title="The platform shows the bounty, not the report">Not disclosed</span>{{end}}{{with .Reporter}} <span class="muted small">by {{.}}</span>{{end}}</td>
+        <td class="c-sev">{{with .SevKey}}<span class="sev {{.}}"{{if not $r.Severity}} title="Bugcrowd P{{$r.Priority}}"{{end}}>{{.}}</span>{{else}}<span class="zero">—</span>{{end}}</td>
+        <td class="c-bounty num nowrap" data-label="Bounty">{{with amount .Bounty .Currency}}<span title="{{amountFull $r.Bounty $r.Currency}}">{{.}}</span>{{else}}<span class="zero" title="Bounty paid; the program doesn't show how much">—</span>{{end}}</td>
+        <td class="c-took num" data-label="Took">{{if ge .Days 0}}{{num .Days}}d{{else}}<span class="zero" title="Submission date not shown">—</span>{{end}}</td>
+        <td class="c-date nowrap"><span class="when{{if fresh .PaidAt}} fresh{{end}}" title="paid {{datetime .PaidAt}}{{with .SubmittedAt}}&#10;submitted {{datetime .}}{{end}}">{{date .PaidAt}}</span></td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+  </div>
+  {{template "pager" .Pager}}
+{{else if .Pager.Beyond}}
+  {{template "past-end" .Pager}}
+{{else}}
+  <div class="empty-state">No paid reports match these filters.{{if hasFilters .Pills}} <a class="link" href="{{.ClearURL}}">Clear filters</a>{{end}}</div>
+{{end}}
+</section>
+</div>
+{{end}}{{end}}

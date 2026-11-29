@@ -5,6 +5,19 @@ the API under `/api/v1` and `/api/v2`, the configuration variables and the
 database (upgraded in place on start) stay compatible within a major
 version.
 
+## v1.4.0 (2026-11-29)
+
+- A **Paid** page, under Disclosed: every bounty HackerOne Hacktivity and
+  Bugcrowd CrowdStream show, report by report, disclosed or not, newest
+  first, biggest first or took longest first, with the program, hunter,
+  severity (Bugcrowd's priorities named as severities: P1 critical to P5
+  none), bounty, days from submission to resolved or accepted, and the
+  total paid. Bounties whose program hides the amount are listed too,
+  without one. A disclosed report opens the report; one that isn't opens
+  the program's Hacktivity or CrowdStream. Filters for date, bounty,
+  platform, public or private programs and disclosed only, and the same
+  list at `GET /api/v1/paid`.
+
 ## v1.3.1 (2026-11-27)
 
 - Scope checks refuse a name too long to be a hostname before converting it
