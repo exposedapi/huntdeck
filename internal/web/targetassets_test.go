@@ -14,6 +14,7 @@ import (
 // Every kind of asset lists on Targets and exports, not just addresses:
 // apps, hardware and the rest from their scope entries.
 func TestTargetsAssetKinds(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	if err := e.syncer.SaveOwn(context.Background(), []independent.Program{{
 		Program: platform.Program{Handle: "gadgets", Name: "Gadgets", URL: "https://gadgets.example/", State: platform.StateOpen, OffersBounty: true},

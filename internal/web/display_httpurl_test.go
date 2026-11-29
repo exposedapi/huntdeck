@@ -3,6 +3,7 @@ package web
 import "testing"
 
 func TestHTTPURL(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct{ in, want string }{
 		{"https://hackerone.com/reports/1", "https://hackerone.com/reports/1"},
 		{" http://example.com/x ", "http://example.com/x"},

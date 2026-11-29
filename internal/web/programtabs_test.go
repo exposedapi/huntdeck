@@ -11,6 +11,7 @@ import (
 )
 
 func TestSameColumns(t *testing.T) {
+	t.Parallel()
 	e := func(bounty bool, sev string) store.EntryView {
 		return store.EntryView{BountyEligible: bounty, MaxSeverity: sev}
 	}
@@ -35,6 +36,7 @@ func TestSameColumns(t *testing.T) {
 }
 
 func TestNotePreview(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct{ note, want string }{
 		{"Short note", ""},
 		{"  Trailing space\n\n", ""},
@@ -48,6 +50,7 @@ func TestNotePreview(t *testing.T) {
 }
 
 func TestNoteRest(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct{ note, want string }{
 		{"One line", ""},
 		{"\n\nTitle\n\nBody one\nBody two\n", "Body one\nBody two"},
@@ -59,6 +62,7 @@ func TestNoteRest(t *testing.T) {
 }
 
 func TestHuntChange(t *testing.T) {
+	t.Parallel()
 	day := func(d int, score float64) store.HuntDay {
 		return store.HuntDay{Day: time.Date(2026, 10, d, 0, 0, 0, 0, time.UTC), Score: score}
 	}
@@ -79,6 +83,7 @@ func TestHuntChange(t *testing.T) {
 }
 
 func TestPolicyDocs(t *testing.T) {
+	t.Parallel()
 	ex := []platform.Exclusion{{Name: "Self-XSS"}}
 	tests := []struct {
 		name string
@@ -112,6 +117,7 @@ func TestPolicyDocs(t *testing.T) {
 // The Scope tab narrows by type and search, switches between in, out and
 // removed, and keeps the choices in its links.
 func TestProgramScopeTab(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	tests := []struct {
@@ -146,6 +152,7 @@ func TestProgramScopeTab(t *testing.T) {
 }
 
 func TestHuntReason(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct{ in, want string }{
 		{"Bounties up to $8,000 (top 49% on HackerOne)", "Bounties up to $8,000 (<b>top 49% on HackerOne</b>)"},
 		{"1655 reports in 90 days for 84 in-scope assets: busier than 95% of HackerOne programs", "1655 reports in 90 days for 84 in-scope assets: <b>busier than 95% of HackerOne programs</b>"},
@@ -160,6 +167,7 @@ func TestHuntReason(t *testing.T) {
 // Each number shows once: the overview leaves out what the headline and
 // the head give, and the report charts live on the Reports tab.
 func TestProgramOverviewNoRepeats(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	_, body := e.do(c, http.MethodGet, "/programs/fake/acme", nil, nil)
@@ -179,6 +187,7 @@ func TestProgramOverviewNoRepeats(t *testing.T) {
 }
 
 func TestStatsTab(t *testing.T) {
+	t.Parallel()
 	stats := &store.ProgramStats{}
 	tests := []struct {
 		name string
@@ -203,6 +212,7 @@ func TestStatsTab(t *testing.T) {
 }
 
 func TestAmountRange(t *testing.T) {
+	t.Parallel()
 	f := func(v float64) *float64 { return &v }
 	tests := []struct {
 		lo, hi   *float64

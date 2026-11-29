@@ -11,6 +11,7 @@ import (
 // empty, the feedback page, llms.txt and the site's structured data. A full
 // install never does.
 func TestRepoURL(t *testing.T) {
+	t.Parallel()
 	const repo = "https://github.com/example/huntdeck"
 	e := newTestEnv(t, func(d *Deps) {
 		d.ReadOnly, d.RepoURL, d.FeedbackEmail, d.PublicURL = true, repo, "hello@example.com", "https://demo.example.com"

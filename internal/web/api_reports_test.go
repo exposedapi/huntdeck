@@ -11,6 +11,7 @@ import (
 // estimated in the API, as the program page marks them ≈; amounts the
 // program shows aren't.
 func TestResolutionsJSONFlagsHiddenBounties(t *testing.T) {
+	t.Parallel()
 	avg := 750.0
 	oct, nov := time.Date(2026, 10, 1, 0, 0, 0, 0, time.UTC), time.Date(2026, 11, 1, 0, 0, 0, 0, time.UTC)
 	months := []store.ResolutionMonth{{Month: oct, Resolved: 3, Bounties: 1500, Rewarded: 2}, {Month: nov, Resolved: 1}}

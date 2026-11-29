@@ -13,6 +13,7 @@ import (
 )
 
 func TestRequires(t *testing.T) {
+	t.Parallel()
 	sig := func(v float64) *float64 { return &v }
 	for _, tt := range []struct {
 		name string
@@ -38,6 +39,7 @@ func TestRequires(t *testing.T) {
 // A program's testing rules and its EEA and 2FA requirements show on its
 // page.
 func TestProgramPageTestingRules(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -82,6 +84,7 @@ func TestProgramPageTestingRules(t *testing.T) {
 // The facts some listings give, the brief's sections and a credential pool
 // show on the program page; a listing that doesn't say keeps them.
 func TestProgramPageFacts(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -139,6 +142,7 @@ func TestProgramPageFacts(t *testing.T) {
 }
 
 func TestNotesOnOneLine(t *testing.T) {
+	t.Parallel()
 	reqs := []reqChip{{Label: "Apply", Title: "apply"}, {Label: "ID check", Title: "id"}, {Label: "2FA", Title: "2fa"}}
 	n := notes(reqs, true)
 	if n.First == nil || n.First.Label != "Apply" || n.More != 3 || !strings.Contains(n.MoreTitle, "creds: ") {

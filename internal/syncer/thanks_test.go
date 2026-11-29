@@ -31,6 +31,7 @@ func (s *stubThanks) FetchThanks(_ context.Context, _ string, known map[string]i
 }
 
 func TestThanksCountsValidReports(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)

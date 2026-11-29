@@ -11,6 +11,7 @@ import (
 )
 
 func TestLinkedDays(t *testing.T) {
+	t.Parallel()
 	day := func(n int) time.Time { return time.Date(2026, 10, 1+n, 0, 0, 0, 0, time.UTC) }
 	pd := func(id int64, n int, v float64) store.ProgramDay {
 		return store.ProgramDay{ProgramID: id, Day: day(n), Value: v}
@@ -51,6 +52,7 @@ func TestLinkedDays(t *testing.T) {
 }
 
 func TestMedianOf(t *testing.T) {
+	t.Parallel()
 	if m := medianOf(nil); m != nil {
 		t.Errorf("empty = %v", *m)
 	}
@@ -65,6 +67,7 @@ func TestMedianOf(t *testing.T) {
 }
 
 func TestBuildStats(t *testing.T) {
+	t.Parallel()
 	start := time.Date(2025, 12, 1, 0, 0, 0, 0, time.UTC)
 	months := func(f func(i int) store.PlatformMonth) []store.PlatformMonth {
 		out := make([]store.PlatformMonth, overviewMonths)
@@ -118,6 +121,7 @@ func TestBuildStats(t *testing.T) {
 }
 
 func TestStatsPlatformPage(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	_, body := e.do(c, http.MethodGet, "/stats", nil, nil)
@@ -176,6 +180,7 @@ func TestStatsPlatformPage(t *testing.T) {
 }
 
 func TestSortStatsRows(t *testing.T) {
+	t.Parallel()
 	f := func(v float64) *float64 { return &v }
 	n := func(v int) *int { return &v }
 	row := func(name string, paid float64, recv *int, resolve *float64) platformStats {
@@ -215,6 +220,7 @@ func TestSortStatsRows(t *testing.T) {
 // the All row until it covers half the year; one with decision times and
 // no resolutions shows those as its days to resolve.
 func TestStatsRecentValidAndDecisions(t *testing.T) {
+	t.Parallel()
 	start := time.Date(2025, 12, 1, 0, 0, 0, 0, time.UTC)
 	months := func(f func(i int) store.PlatformMonth) []store.PlatformMonth {
 		out := make([]store.PlatformMonth, overviewMonths)
@@ -273,6 +279,7 @@ func TestStatsRecentValidAndDecisions(t *testing.T) {
 
 // A platform's page renders while its valid reports are only days old.
 func TestStatsPlatformValidWaiting(t *testing.T) {
+	t.Parallel()
 	since := time.Date(2026, 10, 28, 10, 0, 0, 0, time.UTC)
 	o := store.PlatformOverview{Platform: "intigriti", ValidKind: "accepted", ValidSince: &since, Months: make([]store.PlatformMonth, overviewMonths)}
 	d := buildStatsPlatform(o, nil, nil, nil, time.Date(2025, 12, 1, 0, 0, 0, 0, time.UTC), "", false, "", false)

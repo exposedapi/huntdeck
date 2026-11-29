@@ -14,6 +14,7 @@ import (
 // state is recorded, dated when that brief version was published, and the
 // listing's "open" doesn't undo it; a resume in a later brief does.
 func TestStateFromBrief(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	acme := prog("acme", false)

@@ -13,6 +13,7 @@ import (
 // from today through status changes, removals, launches and when each
 // asset was added or removed.
 func TestOverviewOpenAndAssetsByMonth(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })
@@ -139,6 +140,7 @@ func TestOverviewOpenAndAssetsByMonth(t *testing.T) {
 // accepted reports in the 90 days to that day times its average payout,
 // from the first day its reports cover the whole 90 days.
 func TestEstimatedPaidDays(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })
@@ -218,6 +220,7 @@ func TestEstimatedPaidDays(t *testing.T) {
 // where a platform publishes only a running total of accepted reports
 // (Intigriti), its rises are the accepted reports, from the first day saved.
 func TestOverviewLaunchesAndAcceptedTotals(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })
@@ -286,6 +289,7 @@ func TestOverviewLaunchesAndAcceptedTotals(t *testing.T) {
 // saving reports received this month has October and the start of November
 // estimated from reports received times the program's valid share.
 func TestOverviewEstimatedValid(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 7, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })

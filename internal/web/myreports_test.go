@@ -41,6 +41,7 @@ func (e *testEnv) addReports(t *testing.T) []store.MyReport {
 // The list shows each report escaped, with what needs the user, and its
 // filters narrow it; a report's page shows its timeline and earnings.
 func TestReportsPages(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	rs := e.addReports(t)
 	c := e.client()
@@ -91,6 +92,7 @@ func TestReportsPages(t *testing.T) {
 
 // Snooze, mute, edit (kept over syncs), and a report added by hand.
 func TestReportActions(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	rs := e.addReports(t)
 	c := e.client()
@@ -153,6 +155,7 @@ func TestReportActions(t *testing.T) {
 // A read-only copy never serves the user's reports: Reports and Analytics
 // are a tour (a picture with made-up reports), everything else a 404.
 func TestReportsHiddenReadOnly(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t, func(d *Deps) { d.ReadOnly = true })
 	c := e.client()
 	for p, shot := range map[string]string{"/reports": "tour/reports.webp", "/reports/analytics": "tour/analytics.webp"} {
@@ -177,6 +180,7 @@ func TestReportsHiddenReadOnly(t *testing.T) {
 // A program's Overview shows the user's reports to it, and links to them
 // in Reports, which narrows to the program; a read-only copy shows none.
 func TestProgramYourReports(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	rs := e.addReports(t)
 	var prog, other int64
@@ -217,6 +221,7 @@ func TestProgramYourReports(t *testing.T) {
 // The API lists the user's reports with the page's filters, and their
 // numbers; a read-only copy serves neither, nor lists them on the API page.
 func TestReportsAPI(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	e.addReports(t)
 	c := e.client()
@@ -261,6 +266,7 @@ func TestReportsAPI(t *testing.T) {
 // Settings › Polling has a switch for reading the user's reports on a
 // platform that can, saved with the rest of the platform's row.
 func TestReportsSwitch(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t, func(d *Deps) { d.Platforms[0].Reports = func() bool { return true } })
 	e.addReports(t)
 	c := e.client()
@@ -292,6 +298,7 @@ func TestReportsSwitch(t *testing.T) {
 // Reports has what Programs has: built-in views and saved views in the
 // rail, a column picker, and the list as CSV (private like the page).
 func TestReportsViewsAndCSV(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	e.addReports(t)
 	c := e.client()
@@ -327,6 +334,7 @@ func TestReportsViewsAndCSV(t *testing.T) {
 // Platforms, states, severities and years take several values at once,
 // each option turning itself on or off and keeping the others.
 func TestReportsSeveralPlatforms(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	e.addReports(t)
 	if _, err := e.store.AddManualReport(context.Background(), store.ReportInput{Platform: "independent", Title: "SQLi in search",
@@ -357,6 +365,7 @@ func TestReportsSeveralPlatforms(t *testing.T) {
 // Settings › Reports sets when a report has gone quiet (14 days unless
 // changed); the list, its filter and the API follow it.
 func TestQuietDaysSetting(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	e.addReports(t) // r2: new, submitted 20 days ago, no word from the program
 	c := e.client()
@@ -400,6 +409,7 @@ func TestQuietDaysSetting(t *testing.T) {
 // A report's timeline shows its payments: a bounty the platform's timeline
 // has gets its amount, and a retest is a step of its own, in order.
 func TestReportTimelinePayments(t *testing.T) {
+	t.Parallel()
 	day := func(d, h int) time.Time { return time.Date(2026, 11, d, h, 0, 0, 0, time.UTC) }
 	events := []store.MyReportEvent{
 		{Kind: platform.EventBounty, To: "2000.00", At: day(5, 5)},

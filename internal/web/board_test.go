@@ -25,6 +25,7 @@ func boardChange(id, program int64, kind, field, oldV, newV string) store.BoardC
 }
 
 func TestBoardDiffs(t *testing.T) {
+	t.Parallel()
 	// Newest first, as BoardChanges returns them.
 	changes := []store.BoardChange{
 		boardChange(1, 1, store.ChangeScopeAdded, "in_scope", "", "a.example.com"),
@@ -53,6 +54,7 @@ func TestBoardDiffs(t *testing.T) {
 }
 
 func TestStatusOf(t *testing.T) {
+	t.Parallel()
 	open, paused := platform.StateOpen, platform.StatePaused
 	// Newest first: program 1 flips four times, 2 reopens, 3 pauses, 4 pauses then reopens.
 	states := []store.BoardChange{
@@ -86,6 +88,7 @@ func TestStatusOf(t *testing.T) {
 }
 
 func TestBoardFilterURLs(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name, query string
 		url         func(boardFilter) string
@@ -131,6 +134,7 @@ func TestBoardFilterURLs(t *testing.T) {
 }
 
 func TestHuntBoard(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -251,6 +255,7 @@ func TestHuntBoard(t *testing.T) {
 // A private program just joined lists a few of its targets as new to you,
 // tagged private, with the rest a link away.
 func TestHuntBoardNewToYou(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()

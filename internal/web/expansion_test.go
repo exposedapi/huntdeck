@@ -10,6 +10,7 @@ import (
 
 // An entry naming several targets says on the Scope tab what it covers.
 func TestExpandsTo(t *testing.T) {
+	t.Parallel()
 	entry := func(id string) store.EntryView {
 		return store.EntryView{AssetType: scope.AssetWildcard, Identifier: id, Targets: scope.Targets(scope.AssetWildcard, id)}
 	}

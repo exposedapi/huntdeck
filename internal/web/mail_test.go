@@ -171,6 +171,7 @@ func newFakeMail() *fakeMail {
 // Without HuntMail: the Email page says how to set it up, and programs
 // have no Email tab.
 func TestEmailNotSetUp(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	if res, body := e.do(c, "GET", "/email", nil, nil); res.StatusCode != http.StatusOK || !strings.Contains(body, "Set up HuntMail") {
@@ -185,6 +186,7 @@ func TestEmailNotSetUp(t *testing.T) {
 }
 
 func TestEmail(t *testing.T) {
+	t.Parallel()
 	mail := newFakeMail()
 	src := config.Source{LookupEnv: func(string) (string, bool) { return "", false }, ReadFile: func(string) ([]byte, error) { return nil, os.ErrNotExist }}
 	e := newTestEnv(t, func(d *Deps) { d.Mail, d.Accounts = mail, overrides.New(d.Store, t.TempDir(), src) })
@@ -273,6 +275,7 @@ func TestEmail(t *testing.T) {
 // A read-only copy never serves mail: Email and HuntMail are a tour (a
 // picture with made-up mail), HuntMail is never asked, the rest is a 404.
 func TestEmailReadOnly(t *testing.T) {
+	t.Parallel()
 	mail := newFakeMail()
 	mail.err = errors.New("asked HuntMail")
 	e := newTestEnv(t, func(d *Deps) { d.ReadOnly, d.Mail = true, mail })
@@ -304,6 +307,7 @@ func itoa(n int64) string { return strconv.FormatInt(n, 10) }
 // mail and keeps to a domain; Email › HuntMail shows HuntMail's numbers,
 // and its settings on its Setup tab, not in Settings.
 func TestEmailListAndStats(t *testing.T) {
+	t.Parallel()
 	mail := newFakeMail()
 	at := time.Date(2026, 11, 18, 9, 0, 0, 0, time.UTC)
 	mail.emails = append(mail.emails,
@@ -393,6 +397,7 @@ func hrefOf(body, attr string) string {
 }
 
 func TestVersionLess(t *testing.T) {
+	t.Parallel()
 	for _, c := range []struct {
 		a, b string
 		want bool
@@ -412,6 +417,7 @@ func boolInt(b bool) int {
 
 // An older HuntMail can't keep to a domain: the filter isn't offered.
 func TestEmailOldHuntMail(t *testing.T) {
+	t.Parallel()
 	mail := newFakeMail()
 	mail.old = true
 	e := newTestEnv(t, func(d *Deps) { d.Mail = mail })
@@ -427,6 +433,7 @@ func TestEmailOldHuntMail(t *testing.T) {
 }
 
 func TestMailAction(t *testing.T) {
+	t.Parallel()
 	row := func(links ...huntmail.Link) mailRow { return mailRow{Email: huntmail.Email{LinkDetails: links}} }
 	for name, c := range map[string]struct {
 		row        mailRow
@@ -466,6 +473,7 @@ func TestMailAction(t *testing.T) {
 // A message opens in the Email page's pane: as a fragment for the script,
 // and with ?open= on the page itself, its row marked.
 func TestEmailPane(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t, func(d *Deps) { d.Mail = newFakeMail() })
 	c := e.client()
 	res, body := e.do(c, "GET", "/email/m1/pane", nil, nil)
@@ -493,6 +501,7 @@ func TestEmailPane(t *testing.T) {
 // tab leave them out unless asked (Mail, Newsletters, All); one that
 // can't offers no toggle and lists everything.
 func TestEmailNewsletters(t *testing.T) {
+	t.Parallel()
 	mail := newFakeMail()
 	mail.nl = true
 	at := time.Date(2026, 11, 18, 8, 0, 0, 0, time.UTC)
@@ -562,6 +571,7 @@ func TestEmailNewsletters(t *testing.T) {
 // with HuntMail's reason, switched and removed; none with a HuntMail
 // that has no blocks.
 func TestEmailBlocks(t *testing.T) {
+	t.Parallel()
 	mail := newFakeMail()
 	mail.emails[0].SenderDomain = "news.target.example"
 	src := config.Source{LookupEnv: func(string) (string, bool) { return "", false }, ReadFile: func(string) ([]byte, error) { return nil, os.ErrNotExist }}
@@ -641,6 +651,7 @@ func TestEmailBlocks(t *testing.T) {
 // the address's name, the sender's domain in scope, or the sender's domain
 // named as the program is; never by a common word.
 func TestEmailGuesses(t *testing.T) {
+	t.Parallel()
 	at := time.Date(2026, 11, 18, 9, 0, 0, 0, time.UTC)
 	mail := &fakeMail{emails: []huntmail.Email{
 		{ID: "g1", ReceivedAt: at, To: "acme-fixverify-1795485606@example.com", From: "x@mailer.unrelated.example"},
@@ -681,6 +692,7 @@ func TestEmailGuesses(t *testing.T) {
 }
 
 func TestAddressNames(t *testing.T) {
+	t.Parallel()
 	for addr, want := range map[string][]string{
 		"widget-fixverify-1795485606@x.example": {"widget", "widgetfixverify"},
 		"acme.corp.7@x.example":                 {"acme", "acmecorp"},
@@ -701,6 +713,7 @@ func TestAddressNames(t *testing.T) {
 // A message's links: content and action first, the sender's own folded
 // under one line naming their kinds.
 func TestMailLinks(t *testing.T) {
+	t.Parallel()
 	v := &mailMessageView{mailRow: mailRow{Email: huntmail.Email{LinkDetails: []huntmail.Link{
 		{URL: "https://a.example/job/1", Text: "A job"},
 		{URL: "https://a.example/verify", Text: "Verify", Kind: "action"},
@@ -728,6 +741,7 @@ func TestMailLinks(t *testing.T) {
 // sender with newsletters can have them blocked from its row (and the page
 // comes back to the table), one already blocked or without any says so.
 func TestMailStatsSenders(t *testing.T) {
+	t.Parallel()
 	mail := newFakeMail()
 	blocks := []huntmail.Block{}
 	mail.blocks = &blocks

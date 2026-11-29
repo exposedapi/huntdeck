@@ -11,6 +11,7 @@ import (
 // for tooltips only. Each call to one in a template sits in a title
 // attribute.
 func TestFullAmountsOnlyInTooltips(t *testing.T) {
+	t.Parallel()
 	action := regexp.MustCompile(`\{\{.*?\}\}`)
 	full := regexp.MustCompile(`\b(moneyFull|amountFull|amountRangeFull|rewardFull)\b`)
 	names, err := fs.Glob(templateFS, "templates/*.html")

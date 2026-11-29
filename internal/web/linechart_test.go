@@ -10,6 +10,7 @@ import (
 )
 
 func TestBuildMonthChart(t *testing.T) {
+	t.Parallel()
 	months := make([]time.Time, 12)
 	for i := range months {
 		months[i] = time.Date(2025, time.December, 1, 0, 0, 0, 0, time.UTC).AddDate(0, i, 0)
@@ -96,6 +97,7 @@ func money10750(v []chartValue) []chartValue {
 }
 
 func TestBuildDayChart(t *testing.T) {
+	t.Parallel()
 	start := time.Date(2026, 5, 20, 12, 0, 0, 0, time.UTC)
 	series := func(n int, f func(i int) float64) []store.DayValue {
 		out := make([]store.DayValue, n)
@@ -130,6 +132,7 @@ func TestBuildDayChart(t *testing.T) {
 }
 
 func TestHistoryCharts(t *testing.T) {
+	t.Parallel()
 	start := time.Date(2026, 5, 20, 12, 0, 0, 0, time.UTC)
 	var hist []store.ProgramStats
 	for i := range 170 {
@@ -157,6 +160,7 @@ func TestHistoryCharts(t *testing.T) {
 }
 
 func TestEndLabelClearsGridlines(t *testing.T) {
+	t.Parallel()
 	xs := []float64{0, 50, 100}
 	v := func(ns ...float64) []chartValue {
 		out := make([]chartValue, len(ns))
@@ -189,6 +193,7 @@ func TestEndLabelClearsGridlines(t *testing.T) {
 // moves little against its size still shows its trend; a tiny change
 // stays tiny.
 func TestPlotLineFloor(t *testing.T) {
+	t.Parallel()
 	xs := []float64{0, 50, 100}
 	v := func(ns ...float64) []chartValue {
 		out := make([]chartValue, len(ns))
@@ -228,6 +233,7 @@ func TestPlotLineFloor(t *testing.T) {
 // A level's tone is where it is against where it was: a steady rise is
 // good news even when each quarter is only a little up on the last.
 func TestMonthChartLevelTone(t *testing.T) {
+	t.Parallel()
 	months := make([]time.Time, 12)
 	values := make([]chartValue, 12)
 	for i := range months {

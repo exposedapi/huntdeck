@@ -13,6 +13,7 @@ import (
 // The settings page has a browser sync panel apart from the polls: its
 // switch and interval save, reset, and it can be run now.
 func TestBrowserSyncSettings(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	_, body := e.do(c, http.MethodGet, "/settings", nil, nil)

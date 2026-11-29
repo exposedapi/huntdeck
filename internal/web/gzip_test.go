@@ -11,6 +11,7 @@ import (
 )
 
 func TestAcceptsGzip(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		header string
 		want   bool
@@ -32,6 +33,7 @@ func TestAcceptsGzip(t *testing.T) {
 }
 
 func TestCompression(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	gz := http.Header{"Accept-Encoding": {"gzip"}}

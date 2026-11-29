@@ -9,6 +9,7 @@ import (
 )
 
 func TestValidEstimateTitleAndShare(t *testing.T) {
+	t.Parallel()
 	n := func(v int) *int { return &v }
 	p := store.ProgramListItem{Platform: "yeswehack", Reports90d: n(302), AcceptedAll: n(564), TotalReports: n(1092)}
 	if got := validEstimateTitle(p); !strings.Contains(got, "302 reports received in 90 days × 52% of its reports accepted all time (564 of 1,092)") {

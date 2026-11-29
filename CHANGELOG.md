@@ -5,6 +5,37 @@ the API under `/api/v1` and `/api/v2`, the configuration variables and the
 database (upgraded in place on start) stay compatible within a major
 version.
 
+## v1.4.1 (2026-11-29)
+
+- Paid: a disclosed HackerOne report is dated by when its bounty was
+  awarded, read once from its public timeline (HackerOne's website
+  GraphQL, anonymously, one request per three reports), instead of when it
+  was disclosed, which can be years later; Took is then the days to that
+  bounty. Disclosed reports whose timeline shows a bounty with the amount
+  hidden are listed too. The first polls after upgrading read the reports
+  already stored, newest first, over a few hours. Until a report's
+  timeline is read (or where it shows neither a bounty nor a resolution),
+  it's dated by its disclosure: Took is "—", its date says so, and the API
+  marks it `paid_at_is_disclosure`.
+- Paid: an undisclosed HackerOne report dated by its resolution was paid
+  on or before it (a program can close a report years after paying it), so
+  its Took now reads "≤ N d", its date says so, and the API marks it
+  `paid_at_is_resolution`. Took longest lists reports whose payment date is
+  known first. A Bugcrowd report accepted the day it was submitted reads
+  "0d" instead of "—".
+- Paid: the page and `/api/v1/paid` no longer fail on a Bugcrowd report
+  listed without a priority.
+- Bugcrowd: a program's accepted reports were cut short when its
+  CrowdStream listed an older report disclosed in the last six months (the
+  feed places it by its disclosure, among the reports accepted then):
+  HuntDeck took it for the end of the six months and stopped reading. It now
+  reads the whole window, so those programs' accepted counts, charts and
+  Paid rows fill in over the next week's full polls.
+- Paid: older Bugcrowd reports that were disclosed, back to 2017, with
+  their bounty where CrowdStream shows one. Each program's whole feed is
+  read once, a batch per full poll; they don't count in its six-month
+  stats.
+
 ## v1.4.0 (2026-11-29)
 
 - A **Paid** page, under Disclosed: every bounty HackerOne Hacktivity and

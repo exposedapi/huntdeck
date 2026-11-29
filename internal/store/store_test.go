@@ -2,38 +2,28 @@ package store
 
 import (
 	"context"
-	"log/slog"
-	"path/filepath"
+	"os"
 	"slices"
 	"strings"
 	"testing"
 	"time"
 
-	"github.com/mdpsec/huntdeck/internal/db"
+	"github.com/mdpsec/huntdeck/internal/db/dbtest"
 	"github.com/mdpsec/huntdeck/internal/platform"
 	"github.com/mdpsec/huntdeck/internal/scope"
 )
 
 func newTestStore(t *testing.T, now func() time.Time) *Store {
 	t.Helper()
-	ctx := context.Background()
-	d, err := db.Open(ctx, filepath.Join(t.TempDir(), "test.db"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = d.Close() })
-	migs, err := db.Migrations()
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := d.Migrate(ctx, migs, t.TempDir(), slog.New(slog.DiscardHandler)); err != nil {
-		t.Fatal(err)
-	}
-	return New(d, now)
+	return New(dbtest.Open(t), now)
 }
+
+// TestMain removes the migrated template database after the tests.
+func TestMain(m *testing.M) { os.Exit(dbtest.Main(m)) }
 
 // Targets carry their entry's program, which root-domain lists seek on.
 func TestTargetsRecordTheirProgram(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s := newTestStore(t, nil)
 	entry := platform.ScopeEntry{InScope: true, AssetType: "wildcard", PlatformAssetType: "WILDCARD", Identifier: "*.example.com"}
@@ -82,6 +72,7 @@ func TestTargetsRecordTheirProgram(t *testing.T) {
 // Retarget brings targets a parser change affects up to date, once per
 // parser version, and leaves the rest (and history-only entries) alone.
 func TestRetarget(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s := newTestStore(t, nil)
 	stale := platform.ScopeEntry{InScope: true, AssetType: "wildcard", Identifier: "*. example.com"}
@@ -160,6 +151,7 @@ func TestRetarget(t *testing.T) {
 // Cached counts survive writes that leave counted data as it was (every poll
 // makes some) and are recomputed after any that change it.
 func TestCachedCountKeptUntilCountedDataChanges(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	clock := time.Date(2026, 10, 1, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return clock })
@@ -251,6 +243,7 @@ func TestCachedCountKeptUntilCountedDataChanges(t *testing.T) {
 }
 
 func TestNormalizeTags(t *testing.T) {
+	t.Parallel()
 	long := strings.Repeat("a", MaxTagLength+1)
 	for _, tt := range []struct {
 		in      string
@@ -273,6 +266,7 @@ func TestNormalizeTags(t *testing.T) {
 }
 
 func TestTargetBounty(t *testing.T) {
+	t.Parallel()
 	rng := func(lo, hi float64) platform.RewardRange { return platform.RewardRange{Min: lo, Max: hi} }
 	f := func(v float64) *float64 { return &v }
 	table := []platform.RewardRow{
@@ -314,6 +308,7 @@ func TestTargetBounty(t *testing.T) {
 }
 
 func TestReverseOrder(t *testing.T) {
+	t.Parallel()
 	tests := []struct{ in, want string }{
 		{"lower(p.name), p.id", "lower(p.name) DESC, p.id DESC"},
 		{"p.first_seen_at DESC, p.id DESC", "p.first_seen_at, p.id"},
@@ -335,6 +330,7 @@ func TestReverseOrder(t *testing.T) {
 // A start date from a program's brief is kept; facts without one keep the
 // stored date.
 func TestSetFactsStartedAt(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s := newTestStore(t, nil)
 	started := time.Date(2026, 8, 11, 18, 0, 0, 0, time.UTC)
@@ -376,6 +372,7 @@ func TestSetFactsStartedAt(t *testing.T) {
 // A listing that can't say whether a program pays keeps the stored answer,
 // which the stats settle.
 func TestBountyUnknownKeepsStoredAnswer(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s := newTestStore(t, nil)
 	prog := platform.Program{Handle: "acme", Name: "Acme", URL: "https://example.com/acme", State: "open", BountyUnknown: true}

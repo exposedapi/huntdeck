@@ -14,6 +14,7 @@ import (
 )
 
 func TestUserStatsSnapshotsOnlyOnChange(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	p := prog("acme", false)
 	p.UserStats = &platform.UserStats{Reports: 1}
@@ -32,6 +33,7 @@ func TestUserStatsSnapshotsOnlyOnChange(t *testing.T) {
 }
 
 func TestProgramStatsRefreshAboutDailyOnFullPolls(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.clock = time.Date(2026, 10, 1, 0, 0, 0, 0, time.UTC)
@@ -100,6 +102,7 @@ func TestProgramStatsRefreshAboutDailyOnFullPolls(t *testing.T) {
 }
 
 func TestLimitedFullPollFetchesStatsOnlyForItsPrograms(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.fake.SetStats("acme", platform.ProgramStats{})
@@ -111,6 +114,7 @@ func TestLimitedFullPollFetchesStatsOnlyForItsPrograms(t *testing.T) {
 }
 
 func TestRefreshStatsFetchesNamedProgramsWithoutAPoll(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeQuick, 0)
@@ -138,6 +142,7 @@ func TestRefreshStatsFetchesNamedProgramsWithoutAPoll(t *testing.T) {
 }
 
 func TestPolicyAndProfileAreStored(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	p := prog("acme", false)
@@ -167,6 +172,7 @@ func TestPolicyAndProfileAreStored(t *testing.T) {
 }
 
 func TestFactsAndCVSSAreStored(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	yes, no := true, false
@@ -238,6 +244,7 @@ func TestFactsAndCVSSAreStored(t *testing.T) {
 }
 
 func TestRequirementsFromListingAndStats(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	acme, globex := prog("acme", false), prog("globex", false)
@@ -277,6 +284,7 @@ func TestRequirementsFromListingAndStats(t *testing.T) {
 // A platform with a browser sync gets its stats from it: full polls leave
 // them alone while it's on, and pick them up again when it's turned off.
 func TestWebSync(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.clock = time.Date(2026, 10, 1, 0, 0, 0, 0, time.UTC)

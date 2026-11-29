@@ -95,6 +95,7 @@ func waitSetup(t *testing.T, e *testEnv) string {
 }
 
 func TestMailSetup(t *testing.T) {
+	t.Parallel()
 	e, saved := setupEnv(t, false)
 	c := e.client()
 	_, body := e.do(c, "GET", "/email/setup", nil, nil)
@@ -147,6 +148,7 @@ func TestMailSetup(t *testing.T) {
 
 // A refused token stops the run, and says so without the token.
 func TestMailSetupRefused(t *testing.T) {
+	t.Parallel()
 	e, saved := setupEnv(t, true)
 	c := e.client()
 	e.do(c, "POST", "/email/setup", url.Values{"token": {setupToken}, "domains": {"example.com"}}, nil)
@@ -161,6 +163,7 @@ func TestMailSetupRefused(t *testing.T) {
 
 // Without a bundle, the Setup tab has HuntMail's address and key only.
 func TestMailSetupNoBundle(t *testing.T) {
+	t.Parallel()
 	src := config.Source{LookupEnv: func(string) (string, bool) { return "", false }, ReadFile: func(string) ([]byte, error) { return nil, os.ErrNotExist }}
 	e := newTestEnv(t, func(d *Deps) { d.Accounts = overrides.New(d.Store, t.TempDir(), src) })
 	res, body := e.do(e.client(), "GET", "/email/setup", nil, nil)
@@ -171,6 +174,7 @@ func TestMailSetupNoBundle(t *testing.T) {
 
 // Without anywhere to save to, or in a read-only copy, there's no setup.
 func TestMailSetupAbsent(t *testing.T) {
+	t.Parallel()
 	for name, e := range map[string]*testEnv{
 		"no bundle": newTestEnv(t),
 		"read-only": newTestEnv(t, func(d *Deps) { b, _ := setup.Embedded(); d.ReadOnly, d.MailBundle = true, b }),

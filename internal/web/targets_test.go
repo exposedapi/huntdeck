@@ -15,6 +15,7 @@ import (
 )
 
 func TestSearchRoutesHostsToMatch(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for _, tt := range []struct{ q, want string }{
@@ -35,6 +36,7 @@ func TestSearchRoutesHostsToMatch(t *testing.T) {
 }
 
 func TestAddedColumnAndFilter(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	_, body := e.do(c, http.MethodGet, "/programs/fake/acme?tab=scope&order=added", nil, nil)
@@ -58,6 +60,7 @@ func TestAddedColumnAndFilter(t *testing.T) {
 }
 
 func TestRootDomains(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for _, path := range []string{"/api/v1/targets?kind=roots", "/api/v1/targets?kind=root&scope=out"} {
@@ -117,6 +120,7 @@ func TestRootDomains(t *testing.T) {
 }
 
 func TestScopeCheckShowsRemovedScope(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -215,6 +219,7 @@ func TestScopeCheckShowsRemovedScope(t *testing.T) {
 }
 
 func TestBestNewTargets(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -270,6 +275,7 @@ func TestBestNewTargets(t *testing.T) {
 // range (its own bounty table row first), VDP for programs that don't pay,
 // and sorts highest first, turning around on a second click.
 func TestTargetsBountyColumn(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	tests := []struct {
@@ -299,6 +305,7 @@ func TestTargetsBountyColumn(t *testing.T) {
 // "All kinds" lists every kind of target at once, as the hunt board's
 // "All N" link asks; best new targets say the period they're filtered to.
 func TestTargetsAllKinds(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	tests := []struct {
@@ -332,6 +339,7 @@ func TestTargetsAllKinds(t *testing.T) {
 // The export and copy links carry the page's search with its filters, and
 // the plain-text export keeps to it, by value or by score.
 func TestTargetsExportKeepsSearch(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	_, body := e.do(c, http.MethodGet, "/targets?kind=all&q=ACME&platform=fake&sort=best", nil, nil)

@@ -10,6 +10,7 @@ import (
 // A memoised result is reused until anything is written to the database
 // or MemoTTL passes; callers asking while it's worked out wait for it.
 func TestMemo(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })

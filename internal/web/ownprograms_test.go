@@ -15,6 +15,7 @@ import (
 // A program that isn't on a supported platform is added, edited and
 // removed by hand, and shows wherever a platform's would.
 func TestOwnPrograms(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	post := func(path string, form url.Values) (*http.Response, string) {
@@ -179,6 +180,7 @@ func TestOwnPrograms(t *testing.T) {
 // A read-only copy shows the form but can't save it, and keeps the
 // owner's settings (seeds, removing) to itself.
 func TestOwnProgramsReadOnly(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t, func(d *Deps) { d.SaveOwn = nil })
 	c := e.client()
 	if err := e.syncer.SaveOwn(context.Background(), []independent.Program{{Program: platform.Program{Handle: "initech", Name: "Initech",

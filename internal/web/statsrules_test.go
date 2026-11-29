@@ -21,6 +21,7 @@ func statsMonths(f func(i int) store.PlatformMonth) []store.PlatformMonth {
 // adds up estimated some, as that platform's own row does, and the API
 // with it.
 func TestStatsAllRowValidEstimated(t *testing.T) {
+	t.Parallel()
 	start := time.Date(2025, 12, 1, 0, 0, 0, 0, time.UTC)
 	since := start
 	overviews := []store.PlatformOverview{
@@ -46,6 +47,7 @@ func TestStatsAllRowValidEstimated(t *testing.T) {
 // 90-day figures ≈: estimated by how they're worked out, or counted from
 // under 90 days of saved totals; 90 days counted is exact.
 func TestStatsNinetyDayEstimatesFollowTheProgram(t *testing.T) {
+	t.Parallel()
 	start := time.Date(2025, 12, 1, 0, 0, 0, 0, time.UTC)
 	n := func(v int) *int { return &v }
 	item := func(platform string, counted *int, published bool) store.ProgramListItem {
@@ -85,6 +87,7 @@ func TestStatsNinetyDayEstimatesFollowTheProgram(t *testing.T) {
 // names: the Programs list's estimates included, money from programs that
 // pay, every program the filter matches counted.
 func TestStatsTotalsMatchTheStatsPage(t *testing.T) {
+	t.Parallel()
 	f := func(v float64) *float64 { return &v }
 	n := func(v int) *int { return &v }
 	items := []store.ProgramListItem{
@@ -123,6 +126,7 @@ func TestStatsTotalsMatchTheStatsPage(t *testing.T) {
 // with dollars: the lead currency's programs come first, each currency
 // sorted within itself, and those without the number last.
 func TestSortStatsRowsByCurrency(t *testing.T) {
+	t.Parallel()
 	row := func(name, cur string, amount float64) platformStats {
 		r := platformStats{Item: &store.ProgramListItem{ProgramRef: store.ProgramRef{Name: name}}}
 		if amount > 0 {

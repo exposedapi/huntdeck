@@ -13,6 +13,7 @@ import (
 
 // A program page leaves out what has no data and what repeats.
 func TestProgramPageTrims(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	tests := []struct {
@@ -45,6 +46,7 @@ func TestProgramPageTrims(t *testing.T) {
 }
 
 func TestTopBeyondTable(t *testing.T) {
+	t.Parallel()
 	f := func(v float64) *float64 { return &v }
 	table := []platform.RewardRow{{Critical: platform.RewardRange{Min: 1000, Max: 2500}}}
 	tests := []struct {
@@ -69,6 +71,7 @@ func TestTopBeyondTable(t *testing.T) {
 // Announcements get their own segment, so they don't push scope changes
 // off the Overview.
 func TestProgramFeed(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()

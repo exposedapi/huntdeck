@@ -11,6 +11,7 @@ import (
 // A batch of distinct made-up names past MaxBulkLookups is refused before
 // any lookup.
 func TestMatchRulesBulkCapped(t *testing.T) {
+	t.Parallel()
 	s := newTestStore(t, func() time.Time { return time.Date(2026, 11, 10, 0, 0, 0, 0, time.UTC) })
 	var inputs []string
 	for i := range MaxBulkLookups/9 + 1 { // 9 new names each (example.com and com are shared)

@@ -15,6 +15,7 @@ import (
 // changes recorded, a second identical poll changes nothing, and only a
 // complete document removes programs.
 func TestCustomSource(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	path := filepath.Join(t.TempDir(), "source.json")
 	write := func(doc string) {

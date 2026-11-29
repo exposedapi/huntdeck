@@ -15,6 +15,7 @@ import (
 // a second identical poll changes nothing; a report missing from a complete
 // listing is kept and marked gone; a failure doesn't make the poll partial.
 func TestPollReadsReports(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	rp := &fake.Reporting{Platform: e.fake}

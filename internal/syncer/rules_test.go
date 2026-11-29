@@ -13,6 +13,7 @@ import (
 )
 
 func TestRuleChangesAreRecorded(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.clock = time.Date(2026, 10, 1, 0, 0, 0, 0, time.UTC)
@@ -119,6 +120,7 @@ func TestRuleChangesAreRecorded(t *testing.T) {
 // Platforms whose scope download carries the rules and bounty table have
 // them compared on every download, even when the scope itself is unchanged.
 func TestRulesFromScopeDownloads(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.seed()

@@ -16,6 +16,7 @@ import (
 )
 
 func TestRequirementsShown(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	_, body := e.do(c, "GET", "/programs", nil, nil)
@@ -40,6 +41,7 @@ func TestRequirementsShown(t *testing.T) {
 }
 
 func TestRecentlyResumed(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -65,6 +67,7 @@ func TestRecentlyResumed(t *testing.T) {
 }
 
 func TestPolicyAndRewardChangesShowAsDiffs(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -137,6 +140,7 @@ func TestPolicyAndRewardChangesShowAsDiffs(t *testing.T) {
 }
 
 func TestHuntScore(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 
@@ -199,6 +203,7 @@ func TestHuntScore(t *testing.T) {
 }
 
 func TestIgnoreAndTags(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 
@@ -271,6 +276,7 @@ func TestIgnoreAndTags(t *testing.T) {
 }
 
 func TestScopeExports(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	res, body := e.do(c, http.MethodGet, "/api/v1/programs/fake/acme/scope.burp.json", nil, nil)

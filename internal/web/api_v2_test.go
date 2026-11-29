@@ -15,6 +15,7 @@ import (
 // platform's; worked out by HuntDeck, derived, and estimated where they're
 // estimates; typed in, manual.
 func TestProgramMetaV2PerPlatform(t *testing.T) {
+	t.Parallel()
 	at := time.Date(2026, 11, 1, 9, 0, 0, 0, time.UTC)
 	times := store.ProgramTimes{Fields: map[string]*time.Time{store.ValPaid90d: &at}}
 	type want struct {
@@ -87,6 +88,7 @@ func TestProgramMetaV2PerPlatform(t *testing.T) {
 // v2 gives v1's values, each with what it is; both give the program's
 // updated_at and last_synced_at.
 func TestAPIV2Values(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	var v1 struct {
@@ -134,6 +136,7 @@ func TestAPIV2Values(t *testing.T) {
 // request naming the current one gets 304 and no body, until the answer
 // changes. A read-only copy answers as it did.
 func TestConditionalRequests(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for _, path := range []string{"/api/v1/programs/fake/acme", "/api/v2/programs/fake/acme", "/api/v1/programs?state=all",
@@ -191,6 +194,7 @@ func TestConditionalRequests(t *testing.T) {
 
 // since keeps the programs and targets that changed after it.
 func TestSinceFilters(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	future := time.Now().Add(time.Hour).UTC().Format(time.RFC3339)
@@ -251,6 +255,7 @@ func TestSinceFilters(t *testing.T) {
 // comment=1 starts a text export with a generated_at line and leaves the
 // rest as it was; every export has the time in a header.
 func TestExportComments(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	tests := []struct {

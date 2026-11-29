@@ -9,6 +9,7 @@ import (
 )
 
 func TestMailSlug(t *testing.T) {
+	t.Parallel()
 	for in, want := range map[string]string{
 		"Acme Corp":                      "acmecorp",
 		"acme-labs":                      "acmelabs",
@@ -26,6 +27,7 @@ func TestMailSlug(t *testing.T) {
 // Each program gets one prefix, numbered when taken; addresses are the
 // user's, unique, and only a program's own can be changed or forgotten.
 func TestMailAddresses(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	st := newTestStore(t, nil)
 	var acme, acme2 int64

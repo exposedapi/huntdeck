@@ -16,6 +16,7 @@ import (
 )
 
 func TestFailedScopeFetchKeepsPreviousScope(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -34,6 +35,7 @@ func TestFailedScopeFetchKeepsPreviousScope(t *testing.T) {
 }
 
 func TestUnavailableScopeIsNotAFailure(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -49,6 +51,7 @@ func TestUnavailableScopeIsNotAFailure(t *testing.T) {
 }
 
 func TestEntriesWithoutPlatformIDs(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.fake.SetPrograms(prog("acme", false))
 	e.fake.SetScope("acme", entry("", "a.acme.example", true), entry("", "a.acme.example", true))
@@ -63,6 +66,7 @@ func TestEntriesWithoutPlatformIDs(t *testing.T) {
 }
 
 func TestEmptyScopeKeepsPreviousScope(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -83,6 +87,7 @@ func TestEmptyScopeKeepsPreviousScope(t *testing.T) {
 }
 
 func TestQuickPollSkipsUnavailableScopeUntilFullPoll(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.fake.SetPrograms(prog("acme", false), prog("globex", true), prog("initech", false))
@@ -121,6 +126,7 @@ func TestQuickPollSkipsUnavailableScopeUntilFullPoll(t *testing.T) {
 }
 
 func TestScopeCountsFollowScopeChanges(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -158,6 +164,7 @@ func TestScopeCountsFollowScopeChanges(t *testing.T) {
 }
 
 func TestTargetTotalsFollowScopeChanges(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -189,6 +196,7 @@ func TestTargetTotalsFollowScopeChanges(t *testing.T) {
 }
 
 func TestTargetRowsListATargetOncePerProgram(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.fake.SetPrograms(prog("acme", false))
 	// The same host as a URL (no bounty) and as a domain (bounty).
@@ -219,6 +227,7 @@ func TestTargetRowsListATargetOncePerProgram(t *testing.T) {
 }
 
 func TestListedChangeTimesSkipUnchangedScopes(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	old := e.clock.Add(-30 * 24 * time.Hour)
@@ -267,6 +276,7 @@ func TestListedChangeTimesSkipUnchangedScopes(t *testing.T) {
 }
 
 func TestChangeFeedCoverage(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	start := e.clock.Add(-48 * time.Hour)
@@ -290,6 +300,7 @@ func TestChangeFeedCoverage(t *testing.T) {
 }
 
 func TestCheckerSkipsUnchangedScopes(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.fake.SetScopeChangedAt("acme", e.clock.Add(-30*24*time.Hour))
@@ -319,6 +330,7 @@ func TestCheckerSkipsUnchangedScopes(t *testing.T) {
 }
 
 func TestAddedDates(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	created := time.Date(2025, 3, 10, 12, 0, 0, 0, time.UTC)
@@ -386,6 +398,7 @@ func TestAddedDates(t *testing.T) {
 }
 
 func TestArchivedScopeBecomesHistory(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.seed()
@@ -433,6 +446,7 @@ func TestArchivedScopeBecomesHistory(t *testing.T) {
 }
 
 func TestScopeHistoryDatesEntries(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.seed()
@@ -498,6 +512,7 @@ func TestScopeHistoryDatesEntries(t *testing.T) {
 }
 
 func TestStateHistoryAddsPastPausesOnce(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.seed()
@@ -534,6 +549,7 @@ func TestStateHistoryAddsPastPausesOnce(t *testing.T) {
 // a quick poll ignores it, and a second identical poll still records no
 // changes.
 func TestRefetchScope(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	old := e.clock.Add(-30 * 24 * time.Hour)

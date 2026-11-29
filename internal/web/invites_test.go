@@ -17,6 +17,7 @@ import (
 // first, each with an Accept button; the hunt board's Invites box lists the
 // pending ones with theirs.
 func TestInvites(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -109,6 +110,7 @@ func TestInvites(t *testing.T) {
 // Accept buttons accept through the Poller and come back to the page with
 // how it went; the API does the same.
 func TestAcceptInvite(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for _, tc := range []struct {
@@ -152,6 +154,7 @@ func TestAcceptInvite(t *testing.T) {
 }
 
 func TestLocalPath(t *testing.T) {
+	t.Parallel()
 	for _, tc := range []struct{ in, want string }{
 		{"/invites", "/invites"},
 		{"/programs?sort=name&q=a+b", "/programs?sort=name&q=a+b"},

@@ -11,6 +11,7 @@ import (
 // A program's feed names the asset an edit is about, and a poll's run of
 // instruction changes is one row.
 func TestFeedRows(t *testing.T) {
+	t.Parallel()
 	ins := func(run int64, asset string) store.ChangeView {
 		c := store.ChangeView{Asset: asset}
 		c.Kind, c.Field, c.PollRunID, c.ProgramID = store.ChangeScopeUpdated, "instruction", run, 1
@@ -42,6 +43,7 @@ func TestFeedRows(t *testing.T) {
 
 // A day of more than busyDay rows is one row that opens to them.
 func TestFeedFoldsBusyDays(t *testing.T) {
+	t.Parallel()
 	at := func(day, i int) store.ChangeView {
 		c := store.ChangeView{}
 		c.ID, c.Kind, c.Field, c.NewValue = int64(day*100+i), store.ChangeScopeAdded, "in_scope", "a.example.com"

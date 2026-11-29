@@ -13,6 +13,7 @@ import (
 )
 
 func TestAPI(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	addDomain(t, e)
 	c := e.client()
@@ -124,6 +125,7 @@ func TestAPI(t *testing.T) {
 }
 
 func TestAPIStats(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	var out struct {
@@ -169,6 +171,7 @@ func TestAPIStats(t *testing.T) {
 }
 
 func TestBulkMatch(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	post := func(path, body string) (*http.Response, string) {

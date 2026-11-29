@@ -14,6 +14,7 @@ import (
 // Only a read-only copy with a public address is offered to search
 // engines, and never its API, searches or scope checks.
 func TestSearchEngines(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		name      string
 		readOnly  bool
@@ -136,6 +137,7 @@ func TestSearchEngines(t *testing.T) {
 // Each platform's programs go in sitemaps of at most sitemapChunk, named
 // by platform and number, each dated by its latest change.
 func TestProgramSitemaps(t *testing.T) {
+	t.Parallel()
 	day := func(d int) time.Time { return time.Date(2026, 10, d, 12, 0, 0, 0, time.UTC) }
 	var progs []store.SitemapProgram
 	for i := range sitemapChunk + 1 {
@@ -160,6 +162,7 @@ func TestProgramSitemaps(t *testing.T) {
 
 // A description words a bounty range as the page does.
 func TestBountyWords(t *testing.T) {
+	t.Parallel()
 	f := func(v float64) *float64 { return &v }
 	for _, tt := range []struct {
 		lo, hi *float64
@@ -174,6 +177,7 @@ func TestBountyWords(t *testing.T) {
 // A program added by hand is described as one, with its bounty worded as
 // the page has it.
 func TestOwnProgramDescription(t *testing.T) {
+	t.Parallel()
 	lo := 500.0
 	d := programData{P: &store.ProgramDetail{ProgramRef: store.ProgramRef{Platform: store.Independent, Name: "Meta Bug Bounty"}, OffersBounty: true},
 		InScope: make([]store.EntryView, 23)}
@@ -187,6 +191,7 @@ func TestOwnProgramDescription(t *testing.T) {
 // A program's title says what it is once, and promises only what its page
 // has.
 func TestProgramTitle(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		platform, name string
 		bounty         bool

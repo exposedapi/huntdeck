@@ -15,6 +15,7 @@ import (
 // dotted placeholder until the totals give an early line, then that line,
 // provisional.
 func TestCollectingSpark(t *testing.T) {
+	t.Parallel()
 	day := func(n int) time.Time { return time.Date(2026, 11, 8+n, 10, 0, 0, 0, time.UTC) }
 	totals := func(n int) []store.DayValue {
 		var v []store.DayValue
@@ -59,6 +60,7 @@ func TestCollectingSpark(t *testing.T) {
 // On the lists, a program with an all-time total but no 90-day figure yet
 // charts the dotted placeholder in place of "Pending".
 func TestCollectingOnTheList(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	total := 50
 	e.fake.SetStats("evil", platform.ProgramStats{Currency: "USD", TotalReports: &total})
@@ -80,6 +82,7 @@ func TestCollectingOnTheList(t *testing.T) {
 }
 
 func TestFirstDaySpark(t *testing.T) {
+	t.Parallel()
 	day := func(n int, v float64) store.DayValue {
 		return store.DayValue{At: time.Date(2026, 11, 9+n, 22, 0, 0, 0, time.UTC), Value: v}
 	}

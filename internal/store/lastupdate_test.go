@@ -11,6 +11,7 @@ import (
 // With no polls (a demo, an install loaded from a seed), the last update
 // is when a platform last listed a program.
 func TestLastUpdateWithoutPolls(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 10, 7, 30, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })

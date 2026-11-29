@@ -16,6 +16,7 @@ import (
 )
 
 func TestFirstImportIsSilentAndSecondPollChangesNothing(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 
@@ -40,6 +41,7 @@ func TestFirstImportIsSilentAndSecondPollChangesNothing(t *testing.T) {
 }
 
 func TestScopeAndProgramChangesAreRecorded(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -72,6 +74,7 @@ func TestScopeAndProgramChangesAreRecorded(t *testing.T) {
 }
 
 func TestProgramRemovalNeedsCompleteListing(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -103,6 +106,7 @@ func TestProgramRemovalNeedsCompleteListing(t *testing.T) {
 }
 
 func TestListingFailureFailsRun(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.fake.FailListing(errors.New("authentication failed"), false)
 	run := e.poll(ModeFull, 0)
@@ -112,6 +116,7 @@ func TestListingFailureFailsRun(t *testing.T) {
 }
 
 func TestQuickModeFetchesOnlyNewPrograms(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -128,6 +133,7 @@ func TestQuickModeFetchesOnlyNewPrograms(t *testing.T) {
 }
 
 func TestLimitNeverRemoves(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -142,6 +148,7 @@ func TestLimitNeverRemoves(t *testing.T) {
 }
 
 func TestLimitedRunsDontBreakTheBaseline(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 1) // only acme
@@ -158,6 +165,7 @@ func TestLimitedRunsDontBreakTheBaseline(t *testing.T) {
 }
 
 func TestLeasePreventsConcurrentPolls(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	if _, err := e.store.StartRun(context.Background(), "fake", ModeFull, "manual", time.Hour); err != nil {
 		t.Fatal(err)
@@ -175,6 +183,7 @@ func TestLeasePreventsConcurrentPolls(t *testing.T) {
 }
 
 func TestMassRemovalIsHeldBack(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	var all []platform.Program
 	for i := range 12 {
@@ -202,6 +211,7 @@ func TestMassRemovalIsHeldBack(t *testing.T) {
 }
 
 func TestEmptyListingRemovesNothing(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	e.poll(ModeFull, 0)
@@ -213,12 +223,14 @@ func TestEmptyListingRemovesNothing(t *testing.T) {
 }
 
 func TestSmallRemovalsStillHappen(t *testing.T) {
+	t.Parallel()
 	if massRemoval(1, 2, 1) || massRemoval(9, 12, 3) || !massRemoval(10, 12, 2) || !massRemoval(1, 1, 0) || massRemoval(0, 5, 0) {
 		t.Fatal("massRemoval thresholds changed")
 	}
 }
 
 func TestInterruptedPollIsRecordedAsInterrupted(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	ctx, cancel := context.WithCancel(context.Background())
@@ -241,6 +253,7 @@ func TestInterruptedPollIsRecordedAsInterrupted(t *testing.T) {
 }
 
 func TestQuickPollsListNewestProgramsBetweenCompleteListings(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	poll := func(mode string) store.Run {
@@ -283,6 +296,7 @@ func TestQuickPollsListNewestProgramsBetweenCompleteListings(t *testing.T) {
 }
 
 func TestPollsKeepHuntScores(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.seed()
@@ -421,6 +435,7 @@ func TestPollsKeepHuntScores(t *testing.T) {
 // A listing that can't say whether a program pays records no bounty change
 // and keeps the stored answer.
 func TestBountyUnknownRecordsNoChange(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.seed()
 	acme := prog("acme", false) // pays

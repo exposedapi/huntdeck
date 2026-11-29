@@ -10,6 +10,7 @@ import (
 // Images opened on their own get a policy that lets the browser's own
 // viewer style them, and pages keep theirs.
 func TestImagePolicy(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	for path, image := range map[string]bool{
 		"/programs/fake/acme/og.png": true, "/static/og.png": true, "/favicon.ico": true, "/apple-touch-icon.png": true,
@@ -25,6 +26,7 @@ func TestImagePolicy(t *testing.T) {
 // Each answer's policy carries a fresh nonce (for Cloudflare's injected
 // bot detection) and still refuses any other inline script.
 func TestCSPNonce(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	nonce := regexp.MustCompile(`script-src 'self' 'nonce-([A-Za-z0-9+/]{22}==)';`)
 	seen := map[string]bool{}

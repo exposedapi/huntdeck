@@ -43,6 +43,7 @@ func (b *fakeBrowser) Close() error {
 func (b *fakeBrowser) Running() bool { return b.running }
 
 func TestBrowserTab(t *testing.T) {
+	t.Parallel()
 	// Without a login browser there's no tab, and ?tab=browser shows Polling.
 	plain := newTestEnv(t)
 	_, body := plain.do(plain.client(), "GET", "/settings?tab=browser", nil, nil)

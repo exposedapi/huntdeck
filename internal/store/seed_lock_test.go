@@ -12,6 +12,7 @@ import (
 // Exporting doesn't hold the live database's write lock, so a running
 // server's polls can still write while a seed is made.
 func TestExportSeedLeavesLiveDatabaseWritable(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	dir := t.TempDir()
 	live := filepath.Join(dir, "live.db")

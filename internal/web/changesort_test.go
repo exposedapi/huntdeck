@@ -15,6 +15,7 @@ import (
 // Program changes split status changes by where the program went, and
 // the list sorts by date, program name or platform.
 func TestChangesProgramKindsAndSort(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	// Two more programs with changes: the first save is a baseline, the
@@ -70,6 +71,7 @@ func TestChangesProgramKindsAndSort(t *testing.T) {
 }
 
 func TestChangesByPlatform(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	if err := e.syncer.SaveOwn(context.Background(), nil); err != nil {
 		t.Fatal(err)

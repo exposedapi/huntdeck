@@ -15,6 +15,7 @@ import (
 // The Programs list narrows to several platforms at once; each turns
 // itself on and off, and a view keeps them.
 func TestProgramsSeveralPlatforms(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	if err := e.syncer.SaveOwn(context.Background(), []independent.Program{{Program: platform.Program{Handle: "initech", Name: "Initech",
 		URL: "https://initech.example/", State: platform.StateOpen, OffersBounty: true}}}); err != nil {
@@ -69,6 +70,7 @@ func TestProgramsSeveralPlatforms(t *testing.T) {
 // /programs/<platform>, an address people guess from a program's, goes to
 // the Programs list narrowed to that platform.
 func TestProgramsOfPlatform(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }

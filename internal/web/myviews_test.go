@@ -10,6 +10,7 @@ import (
 // each keyed by its own page with the query keys it reads; views.js keeps
 // them in the browser.
 func TestMyViews(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for path, want := range map[string]string{

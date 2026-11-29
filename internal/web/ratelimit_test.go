@@ -8,6 +8,7 @@ import (
 )
 
 func TestBudgetFor(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		method, path string
 		want         int
@@ -27,6 +28,7 @@ func TestBudgetFor(t *testing.T) {
 }
 
 func TestClientKey(t *testing.T) {
+	t.Parallel()
 	req := func(remote, cf string) *http.Request {
 		r := httptest.NewRequest(http.MethodGet, "/", nil)
 		r.RemoteAddr = remote
@@ -56,6 +58,7 @@ func TestClientKey(t *testing.T) {
 // A visitor's burst is allowed, then they wait; another visitor isn't
 // held up, and the budget comes back with time.
 func TestVisitorLimiter(t *testing.T) {
+	t.Parallel()
 	now := time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)
 	l := newVisitorLimiter("CF-Connecting-IP", func() time.Time { return now })
 	from := func(ip, method, path string) *http.Request {
@@ -85,6 +88,8 @@ func TestVisitorLimiter(t *testing.T) {
 }
 
 // Only a read-only copy limits visitors and lets its pages be cached.
+// Not parallel: it times a burst against the limiter's refill, which a
+// busy machine (every other test, under -race) slows past the refill.
 func TestDemoLimitsAndCaching(t *testing.T) {
 	demo := newTestEnv(t, func(d *Deps) { d.ReadOnly, d.ClientIPHeader = true, "CF-Connecting-IP" })
 	full := newTestEnv(t)

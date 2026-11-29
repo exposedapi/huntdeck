@@ -12,6 +12,7 @@ import (
 // a profile); two-factor auth doesn't, as anyone can turn it on. Testing
 // rules come back with the program once a platform has given them.
 func TestEEAAndTestingRules(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 10, 28, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })

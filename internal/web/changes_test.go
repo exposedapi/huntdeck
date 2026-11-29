@@ -16,6 +16,7 @@ import (
 // assets, and lists changes to paying programs or VDPs, as Programs does,
 // each combining with the others, the period and the platform.
 func TestChangesScopeAndBountyFilters(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t) // acme (paying) has added https://api.acme.example/v2
 	c := e.client()
 	// evil, a VDP, adds an asset and drops another.

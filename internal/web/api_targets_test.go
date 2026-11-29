@@ -28,6 +28,7 @@ func addDomain(t *testing.T, e *testEnv) {
 // offset, and that a read-only copy gives a page at a time with a Link to
 // the next one.
 func TestTargetsTextPages(t *testing.T) {
+	t.Parallel()
 	full := newTestEnv(t)
 	ro := newTestEnv(t, func(d *Deps) { d.ReadOnly = true })
 	addDomain(t, full)

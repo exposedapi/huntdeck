@@ -19,6 +19,7 @@ func dayValues(vals ...float64) []store.DayValue {
 }
 
 func TestDryRuns(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		vals []float64
 		want []bool
@@ -38,6 +39,7 @@ func TestDryRuns(t *testing.T) {
 // link at the two sides' heights instead of a drop to the foot (where 0
 // is, on the scale); the dry days keep their 0 for tooltips.
 func TestSparkBreaksAcrossDrySpells(t *testing.T) {
+	t.Parallel()
 	days := dayValues(8, 8, 7, 0, 0, 0, 10, 10)
 	sp := buildSpark(days, trendW, trendH, trendMetric{value: func(v float64) string { return formatCount(v, "") }, words: "resolved in 90 days"})
 	if strings.Count(sp.Line, "M") != 2 || strings.Count(sp.Area, "Z") != 2 || strings.Count(sp.Gap, "M") != 1 {

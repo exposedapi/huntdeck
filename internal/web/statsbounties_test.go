@@ -10,6 +10,7 @@ import (
 // Bounties per month chart in the currency most is paid in; the cell adds
 // the others beside it.
 func TestBountyCurrencies(t *testing.T) {
+	t.Parallel()
 	months := []store.PlatformMonth{
 		{Bounties: 300, BountiesOther: map[string]float64{"EUR": 500}},
 		{Bounties: 400, BountiesOther: map[string]float64{"EUR": 900, "GBP": 0}},

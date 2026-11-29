@@ -11,6 +11,7 @@ import (
 )
 
 func TestHealthz(t *testing.T) {
+	t.Parallel()
 	log := slog.New(slog.DiscardHandler)
 	for _, tt := range []struct {
 		db       pinger
@@ -33,6 +34,7 @@ func TestHealthz(t *testing.T) {
 }
 
 func TestCrossSitePostRejected(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for _, path := range []string{"/settings/poll", "/api/v1/poll/fake", "/settings/platform", "/settings/platform/reset", "/settings/huntscore"} {
@@ -51,6 +53,7 @@ func TestCrossSitePostRejected(t *testing.T) {
 }
 
 func TestHostGuardBlocksRebinding(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for host, want := range map[string]int{
@@ -80,6 +83,7 @@ func TestHostGuardBlocksRebinding(t *testing.T) {
 }
 
 func TestPagesRenderAndEscape(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	tests := []struct {

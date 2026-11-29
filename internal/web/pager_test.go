@@ -9,6 +9,7 @@ import (
 // A page past the end of a list says so and links to the last page,
 // rather than claiming nothing matches.
 func TestPastTheEnd(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	for _, path := range []string{"/programs?q=acme&page=9", "/targets?kind=all&page=9", "/changes?since=30d&page=9", "/disclosed?page=9", "/stats/fake?page=9"} {
 		res, body := e.do(e.client(), http.MethodGet, path, nil, nil)

@@ -17,6 +17,7 @@ import (
 )
 
 func TestPollNowFromSettings(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	res, _ := e.do(c, "POST", "/settings/poll", url.Values{"platform": {"fake"}, "mode": {"full"}}, nil)
@@ -34,6 +35,7 @@ func TestPollNowFromSettings(t *testing.T) {
 }
 
 func TestEditScheduleFromSettings(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	defaults := scheduler.Settings{Enabled: true, Quick: 15 * time.Minute, Full: 6 * time.Hour}
@@ -91,6 +93,7 @@ func TestEditScheduleFromSettings(t *testing.T) {
 // Settings saves every platform's intervals at once, only if they're all
 // valid, and leaves unchanged ones following .env.
 func TestSaveAllIntervals(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	bad := url.Values{"platform": {"fake"}, "enabled_fake": {"1"}, "quick_fake": {"1m"}, "full_fake": {"6h"}}
@@ -113,6 +116,7 @@ func TestSaveAllIntervals(t *testing.T) {
 }
 
 func TestPollRefusedForDisabledPlatform(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	e.poller.err = ErrPlatformDisabled
@@ -127,6 +131,7 @@ func TestPollRefusedForDisabledPlatform(t *testing.T) {
 }
 
 func TestTimezoneSetting(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 
@@ -179,6 +184,7 @@ func TestTimezoneSetting(t *testing.T) {
 }
 
 func TestNotificationChannels(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -330,6 +336,7 @@ func TestNotificationChannels(t *testing.T) {
 
 // Every zone in the picker loads, so any choice saves.
 func TestZoneTableLoads(t *testing.T) {
+	t.Parallel()
 	for _, z := range zoneTable {
 		if _, err := time.LoadLocation(z.Name); err != nil {
 			t.Errorf("%s: %v", z.Name, err)
@@ -344,6 +351,7 @@ func TestZoneTableLoads(t *testing.T) {
 // A read-only copy is seen from anywhere: it gives times in UTC (app.js
 // puts them in the visitor's zone), whatever zone its owner set.
 func TestReadOnlyTimesInUTC(t *testing.T) {
+	t.Parallel()
 	for _, ro := range []bool{false, true} {
 		e := newTestEnv(t, func(d *Deps) { d.ReadOnly, d.Timezone = ro, "America/New_York" })
 		_, body := e.do(e.client(), http.MethodGet, "/programs", nil, nil)

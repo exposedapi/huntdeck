@@ -9,6 +9,7 @@ import (
 // A read-only copy links to the X account to follow, in the sidebar and on
 // the feedback page, and names it in link previews; a full install never.
 func TestXAccount(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t, func(d *Deps) {
 		d.ReadOnly, d.XAccount, d.FeedbackEmail, d.PublicURL = true, "huntdeck", "hello@example.com", "https://demo.example.com"
 	})

@@ -14,6 +14,7 @@ import (
 )
 
 func TestProgramsPage(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	tests := []struct {
@@ -104,6 +105,7 @@ func TestProgramsPage(t *testing.T) {
 }
 
 func TestProgramFilterFrom(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		query string
 		check func(f store.ProgramFilter) bool
@@ -129,6 +131,7 @@ func TestProgramFilterFrom(t *testing.T) {
 
 // rolling90 counts the reports in the 90 days up to each point.
 func TestRolling90(t *testing.T) {
+	t.Parallel()
 	now := time.Date(2026, 10, 27, 12, 0, 0, 0, time.UTC)
 	ago := func(d int) time.Time { return now.AddDate(0, 0, -d) }
 	times := []time.Time{ago(200), ago(100), ago(80), ago(10), ago(0)}
@@ -150,6 +153,7 @@ func TestRolling90(t *testing.T) {
 
 // A chart's height never stands for less than a fifth of its largest value.
 func TestChartRange(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct{ lo, hi, wantLo, wantHi float64 }{
 		{17, 18, 15.7, 19.3},      // a small move widens to a fifth of the largest
 		{0, 100, 0, 100},          // a big one keeps its own range
@@ -167,6 +171,7 @@ func TestChartRange(t *testing.T) {
 // A trend line says which way it went over the last 90 days (or since its
 // first point), in words, and is coloured that way: up green, down red.
 func TestBuildSpark(t *testing.T) {
+	t.Parallel()
 	now := time.Date(2026, 10, 27, 12, 0, 0, 0, time.UTC)
 	series := func(vals ...float64) []store.DayValue { // one a week, ending now
 		var out []store.DayValue
@@ -231,6 +236,7 @@ func TestBuildSpark(t *testing.T) {
 // The Assets tooltip's entries add up to the number shown; the distinct
 // wildcards and domains they name are said apart, as hosts.
 func TestAssetsTitle(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		p    store.ProgramListItem
 		want string
@@ -255,6 +261,7 @@ func TestAssetsTitle(t *testing.T) {
 // average payout then: the latest saved on or before that day, the earliest
 // saved before there was one, and the current one without any.
 func TestPaidEstimate(t *testing.T) {
+	t.Parallel()
 	day := func(n int) time.Time { return time.Date(2026, 10, 20+n, 12, 0, 0, 0, time.UTC) }
 	accepted := []store.DayValue{{At: day(0), Value: 10}, {At: day(6), Value: 12}, {At: day(7), Value: 12}}
 	avgs := []store.DayValue{{At: day(6).Add(-time.Hour), Value: 100}, {At: day(7).Add(-time.Hour), Value: 200}}
@@ -277,6 +284,7 @@ func TestPaidEstimate(t *testing.T) {
 }
 
 func TestAvgBounty(t *testing.T) {
+	t.Parallel()
 	f := func(v float64) *float64 { return &v }
 	tests := []struct {
 		p           store.ProgramListItem
@@ -300,6 +308,7 @@ func TestAvgBounty(t *testing.T) {
 }
 
 func TestCountedTitle(t *testing.T) {
+	t.Parallel()
 	i := func(n int) *int { return &n }
 	tests := []struct {
 		p     store.ProgramListItem

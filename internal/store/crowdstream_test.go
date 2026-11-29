@@ -12,6 +12,7 @@ import (
 // A feed that has never listed a report is kept private, not empty: it
 // isn't marked complete, so its counts read as not shared.
 func TestCrowdStreamShared(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })
@@ -67,6 +68,7 @@ func TestCrowdStreamShared(t *testing.T) {
 // report's day) when its own feed gives no window or wasn't read yet. One
 // that never listed a report stays kept private.
 func TestAcceptedSinceRules(t *testing.T) {
+	t.Parallel()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	window := now.AddDate(0, -6, 0)
 	later := window.AddDate(0, 0, 7)

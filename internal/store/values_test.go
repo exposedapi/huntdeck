@@ -12,6 +12,7 @@ import (
 // the same figure again keeps it, the poll that sees it change moves it,
 // and the program's updated_at and the since filter follow.
 func TestTrackValuesMoveOnlyOnChange(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	day := func(d, h int) time.Time { return time.Date(2026, 11, d, h, 0, 0, 0, time.UTC) }
 	now := day(1, 9)
@@ -107,6 +108,7 @@ func TestTrackValuesMoveOnlyOnChange(t *testing.T) {
 // What it can't date is left unknown, and a program first seen once
 // tracking has begun has its values dated from then.
 func TestTrackValuesBackfill(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 1, 9, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })

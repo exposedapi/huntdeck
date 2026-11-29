@@ -16,6 +16,7 @@ import (
 // A program's scope downloads as a Caido configuration file, and the
 // program page's menu lists what it leaves out.
 func TestCaidoExport(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	if err := e.syncer.SaveOwn(context.Background(), []independent.Program{{
 		Program: platform.Program{Handle: "gadgets", Name: "Gadgets", URL: "https://gadgets.example/", State: platform.StateOpen, OffersBounty: true},

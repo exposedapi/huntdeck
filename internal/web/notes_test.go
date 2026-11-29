@@ -10,6 +10,7 @@ import (
 // and Programs keeps to those with notes with ?noted=, beside the
 // watchlist, as views keep it too.
 func TestNotes(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	_, body := e.do(c, http.MethodGet, "/programs/fake/acme?tab=notes", nil, nil)

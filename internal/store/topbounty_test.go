@@ -10,6 +10,7 @@ import (
 // A program's top bounty, for every summary, is the largest its bounty
 // table, listing or stats give: a listing's alone counts.
 func TestScoreDataTopBounty(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s := newTestStore(t, nil)
 	exec(t, s, `INSERT INTO programs (id, platform, handle, name, url, private, state, offers_bounty, bounty_min, bounty_max, raw, first_seen_at, last_seen_at)
@@ -31,6 +32,7 @@ func TestScoreDataTopBounty(t *testing.T) {
 
 // A time of 0 is no measurement.
 func TestMeasured(t *testing.T) {
+	t.Parallel()
 	f := func(v float64) *float64 { return &v }
 	for _, tt := range []struct {
 		in   *float64

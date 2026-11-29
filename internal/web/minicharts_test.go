@@ -9,6 +9,7 @@ import (
 )
 
 func TestMiniLine(t *testing.T) {
+	t.Parallel()
 	day := func(n int, v float64) store.DayValue {
 		return store.DayValue{At: time.Date(2026, 10, 1+n, 9, 0, 0, 0, time.UTC), Value: v}
 	}

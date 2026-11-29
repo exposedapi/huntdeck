@@ -11,6 +11,7 @@ import (
 // leases: a refresh runs beside a poll, two of a kind take turns, and a
 // stale run is reclaimed only by its own kind.
 func TestRefreshLease(t *testing.T) {
+	t.Parallel()
 	now := time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })
 	ctx := context.Background()

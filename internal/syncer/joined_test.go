@@ -16,6 +16,7 @@ import (
 // them however old its scope is: its targets are scored as of then, and
 // the board can keep a few of each program's.
 func TestJoinedProgramsScopeIsNewToYou(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.seed() // globex is private from the first import: not new to anyone
@@ -72,6 +73,7 @@ func TestJoinedProgramsScopeIsNewToYou(t *testing.T) {
 // private program after that is. A partial listing doesn't settle the
 // account, and the first account seen settles without a baseline.
 func TestNewAccountsProgramsArentNew(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	ctx := context.Background()
 	e.seed()

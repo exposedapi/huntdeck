@@ -8,6 +8,7 @@ import (
 
 // Browsers find the icons where they look by default.
 func TestRootIcons(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	for path, typ := range map[string]string{"/favicon.ico": "image/", "/apple-touch-icon.png": "image/png", "/apple-touch-icon-precomposed.png": "image/png"} {
 		res, body := e.do(e.client(), http.MethodGet, path, nil, nil)
@@ -23,6 +24,7 @@ func TestRootIcons(t *testing.T) {
 // Only a published copy with a feedback address has a security.txt, and
 // it names that address.
 func TestSecurityTxt(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		name            string
 		readOnly        bool
@@ -53,6 +55,7 @@ func TestSecurityTxt(t *testing.T) {
 // The hunt board and the status API say when each platform was last
 // checked.
 func TestPlatformsChecked(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	if _, body := e.do(e.client(), http.MethodGet, "/", nil, nil); !strings.Contains(body, `<p class="board-status">Platforms last checked <span class="sep">·</span> <span title="`) ||
 		!strings.Contains(body, `">Fake `) {

@@ -7,6 +7,7 @@ import (
 )
 
 func TestRunProgress(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	stop := e.sync.trackRun(context.Background(), 7, e.fake)
 	e.sync.step(7, "Program stats", 10)

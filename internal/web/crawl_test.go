@@ -10,6 +10,7 @@ import (
 // Crawlers are told to stay out, the static files can't be listed, and a
 // read-only copy takes shorter scope-check lists.
 func TestCrawlAndListing(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	res, body := e.do(c, http.MethodGet, "/robots.txt", nil, nil)

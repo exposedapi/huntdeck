@@ -11,6 +11,7 @@ import (
 // total; the sorted one says so under its heading, and Reports received
 // sorts by its own count (the Quiet programs view keeps competition).
 func TestNinetyDaySorts(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for _, key := range ninetyDaySorts {

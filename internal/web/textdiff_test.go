@@ -40,6 +40,7 @@ func render(lines []diffLine) string {
 }
 
 func TestTextDiff(t *testing.T) {
+	t.Parallel()
 	long := "a\nb\nc\nd\ne\nf\ng\nh"
 	tests := []struct {
 		name, a, b, want string
@@ -64,6 +65,7 @@ func TestTextDiff(t *testing.T) {
 
 // A text too large to compare line by line still diffs, as a block.
 func TestTextDiffHugeChange(t *testing.T) {
+	t.Parallel()
 	var a, b []string
 	for i := range 2000 {
 		a = append(a, "old "+strings.Repeat("x", i%7))
@@ -76,6 +78,7 @@ func TestTextDiffHugeChange(t *testing.T) {
 }
 
 func TestRewardsDiff(t *testing.T) {
+	t.Parallel()
 	old := `[{"scope":"*.acme.example","low":{},"medium":{},"high":{"max":2000},"critical":{"max":5000}},
 		{"scope":"legacy.acme.example","low":{"max":100},"medium":{},"high":{},"critical":{}}]`
 	cur := `[{"scope":"*.acme.example","low":{},"medium":{},"high":{"max":2000},"critical":{"min":5000,"max":10000}},

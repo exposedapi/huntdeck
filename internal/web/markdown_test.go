@@ -9,6 +9,7 @@ import (
 )
 
 func TestMarkdownIsSafe(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		name, in string
 		want     []string
@@ -50,6 +51,7 @@ func TestMarkdownIsSafe(t *testing.T) {
 // Every palette offered in Settings is defined in the stylesheet and applied
 // by theme.js.
 func TestPalettesDefined(t *testing.T) {
+	t.Parallel()
 	css, err := fs.ReadFile(staticFS, "static/css/00-theme.css")
 	if err != nil {
 		t.Fatal(err)
@@ -69,6 +71,7 @@ func TestPalettesDefined(t *testing.T) {
 }
 
 func TestWebsiteLink(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct{ in, url, label string }{
 		{"https://www.8x8.com", "https://www.8x8.com", "8x8.com"},
 		{"http://livenation.com", "http://livenation.com", "livenation.com"},
@@ -84,6 +87,7 @@ func TestWebsiteLink(t *testing.T) {
 }
 
 func TestAge(t *testing.T) {
+	t.Parallel()
 	day := 24 * time.Hour
 	for _, tt := range []struct {
 		ago  time.Duration
@@ -98,6 +102,7 @@ func TestAge(t *testing.T) {
 }
 
 func TestAddedSince(t *testing.T) {
+	t.Parallel()
 	now := time.Date(2026, 10, 26, 15, 30, 0, 0, time.UTC)
 	for _, tt := range []struct {
 		in   string
@@ -128,6 +133,7 @@ func TestAddedSince(t *testing.T) {
 // Headings move down under the page's h1 and the panel's h2, keeping how
 // they nest; the contents list them as written.
 func TestMarkdownDoc(t *testing.T) {
+	t.Parallel()
 	html, toc := markdownDoc("# Overview\n\nHi.\n\n## Rules of `engagement`\n\n### Tips\n\n#### Deep\n", "policy")
 	want := []tocEntry{{"policy-1", "Overview", 1}, {"policy-2", "Rules of engagement", 2}, {"policy-3", "Tips", 3}}
 	if !slices.Equal(toc, want) {
@@ -148,6 +154,7 @@ func TestMarkdownDoc(t *testing.T) {
 
 // Links to Intigriti program pages open them signed in from here.
 func TestMarkdownResearcherLinks(t *testing.T) {
+	t.Parallel()
 	got := string(markdown("See [the program](https://app.intigriti.com/programs/acme/acme/detail) or https://APP.intigriti.com/programs/x/y and " +
 		"https://app.intigriti.com/researcher/programs/a/b/leaderboard?x=1, not https://app.intigriti.com/researcher/programs/overview"))
 	for _, want := range []string{`href="https://app.intigriti.com/researcher/program-redirect/acme/acme"`,

@@ -10,6 +10,7 @@ import (
 // Changes come as Atom feeds: all of them with the Changes page's
 // filters, or one program's, linked from the pages.
 func TestFeeds(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	read := func(path string) atomFeed {

@@ -17,6 +17,7 @@ import (
 // program as joined; refreshing it then polls just that program (scope
 // downloaded again, stats), without counting as the platform's full poll.
 func TestAcceptInviteThenRefreshOneProgram(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	e := newEnv(t)
 	e.seed() // acme public, globex a private invite
@@ -94,6 +95,7 @@ func TestAcceptInviteThenRefreshOneProgram(t *testing.T) {
 // joined) has its report histories fetched when it's refreshed, rather
 // than at the next full poll: just its own, not the platform-wide feeds.
 func TestRefreshFetchesNewProgramsReportHistory(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	e := newEnv(t)
 	e.seed()

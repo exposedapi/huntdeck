@@ -10,6 +10,7 @@ import (
 
 // The range picker's choices and custom months turn into the right spans.
 func TestAnalyticsRange(t *testing.T) {
+	t.Parallel()
 	zone := time.UTC
 	now := time.Date(2026, 11, 22, 15, 0, 0, 0, zone)
 	month := func(y int, m time.Month) time.Time { return time.Date(y, m, 1, 0, 0, 0, 0, zone) }
@@ -45,6 +46,7 @@ func TestAnalyticsRange(t *testing.T) {
 // The page says there's nothing yet without reports, and with some shows
 // the numbers, charts and programs, over any range.
 func TestReportsAnalytics(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	res, body := e.do(c, "GET", "/reports/analytics", nil, nil)

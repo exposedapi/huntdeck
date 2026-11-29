@@ -5,6 +5,7 @@ import "testing"
 // One rule for whether a 90-day figure is an estimate: one by how it's
 // worked out, or counted from fewer than 90 days of saved totals.
 func TestNinetyDayEstimates(t *testing.T) {
+	t.Parallel()
 	n := func(v int) *int { return &v }
 	paid, reports := 1000.0, 10
 	tests := []struct {

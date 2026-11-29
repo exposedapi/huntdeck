@@ -30,6 +30,7 @@ func (f *fakeSeeds) SetDaily(_ context.Context, on bool) error {
 
 // Settings exports a demo seed and turns the daily export on and off.
 func TestDemoSeedSettings(t *testing.T) {
+	t.Parallel()
 	seeds := &fakeSeeds{}
 	e := newTestEnv(t, func(d *Deps) { d.DemoSeed = seeds })
 	c := e.client()

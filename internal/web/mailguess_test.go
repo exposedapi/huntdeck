@@ -12,6 +12,7 @@ import (
 // start of one of that platform's programs' names or handles, word by
 // word.
 func TestRelayedFor(t *testing.T) {
+	t.Parallel()
 	progs := []store.ProgramRef{
 		{ID: 1, Platform: "hackerone", Handle: "acmes_general_store", Name: "Acme's General Store"},
 		{ID: 2, Platform: "bugcrowd", Handle: "acmes-bc", Name: "Acme's General Store"},
@@ -54,6 +55,7 @@ func TestRelayedFor(t *testing.T) {
 
 // Bugcrowd's relay names the real sender at the start of the subject.
 func TestRelayedApex(t *testing.T) {
+	t.Parallel()
 	for subject, want := range map[string]string{
 		"[Relayed on behalf of no-reply@mail.acme.example to me@bugcrowdninja.com] Your account": "acme.example",
 		"[Relayed on behalf of a@Shop.Example.co.uk to x@bugcrowdninja.com] Hi":                  "example.co.uk",
@@ -69,6 +71,7 @@ func TestRelayedApex(t *testing.T) {
 }
 
 func TestOnPlatform(t *testing.T) {
+	t.Parallel()
 	ps := []store.ProgramRef{{ID: 1, Platform: "bugcrowd"}, {ID: 2, Platform: "hackerone"}, {ID: 3, Platform: "bugcrowd"}}
 	for plat, want := range map[string][]int64{"": {1, 2, 3}, "bugcrowd": {1, 3}, "intigriti": nil} {
 		var ids []int64

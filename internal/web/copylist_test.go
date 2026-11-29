@@ -12,6 +12,7 @@ import (
 // "Copy all targets" holds what tools take: hosts, URLs, IPs and ranges,
 // never an app's name or an asset with no address.
 func TestCopyAllTargets(t *testing.T) {
+	t.Parallel()
 	entry := func(typ, id string) store.EntryView {
 		return store.EntryView{InScope: true, AssetType: typ, Identifier: id, Targets: scope.Targets(typ, id)}
 	}
@@ -43,6 +44,7 @@ func TestCopyAllTargets(t *testing.T) {
 // is "up to $50", not "$0 – $50"; a median to resolve of half a year or
 // more says a backlog was cleared.
 func TestOddFigures(t *testing.T) {
+	t.Parallel()
 	f := func(v float64) *float64 { return &v }
 	p := store.ProgramListItem{AvgBountyLow: f(0), AvgPayout: f(50), StatsCurrency: "USD"}
 	p.Platform = "hackerone"

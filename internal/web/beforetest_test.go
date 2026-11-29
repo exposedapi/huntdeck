@@ -5,6 +5,7 @@ import (
 )
 
 func TestPolicyRules(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name, text string
 		want       []testRule

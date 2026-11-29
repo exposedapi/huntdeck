@@ -14,6 +14,7 @@ import (
 // Every table and column is either copied into seeds or left out on
 // purpose, so a migration adding one has to say which.
 func TestSeedSpecCoversSchema(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s := newTestStore(t, nil)
 	tables := map[string][]string{}
@@ -87,6 +88,7 @@ func countOf(list []string, s string) int {
 // user's: no programs that are or were private, preferences, tags,
 // notifications, polls, own stats, scores or hunters' handles.
 func TestSeedExportImport(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	src := newTestStore(t, nil)
 	exec(t, src, `
@@ -203,6 +205,7 @@ func TestSeedExportImport(t *testing.T) {
 // any whose level can't be read), any whose scope is withheld until the
 // account accepts terms, and Intigriti's announcements.
 func TestSignedOutSeed(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	src := newTestStore(t, nil)
 	exec(t, src, `
@@ -246,6 +249,7 @@ func TestSignedOutSeed(t *testing.T) {
 
 // A seed from a newer build is refused rather than half loaded.
 func TestImportSeedRefusesNewerSchema(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	src := newTestStore(t, nil)
 	migs, err := db.Migrations()
@@ -284,6 +288,7 @@ func query(t *testing.T, s *Store, q string) string {
 // Programs added by hand stay out of seeds unless shared (in_seeds), and
 // shared invite-only ones stay out too.
 func TestOwnProgramsInSeeds(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	src := newTestStore(t, nil)
 	exec(t, src, `

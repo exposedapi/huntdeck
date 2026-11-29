@@ -48,6 +48,7 @@ func newAccountsEnv(t *testing.T) (*testEnv, *overrides.Saved, *fakeRestarter) {
 }
 
 func TestAccountsTab(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	plain := newTestEnv(t)
 	if _, body := plain.do(plain.client(), "GET", "/settings?tab=accounts", nil, nil); strings.Contains(body, `href="/settings?tab=accounts"`) {

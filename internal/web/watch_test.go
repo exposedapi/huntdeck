@@ -12,6 +12,7 @@ import (
 )
 
 func TestWatchParam(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		in   string
 		want []store.ProgramKey
@@ -37,6 +38,7 @@ func TestWatchParam(t *testing.T) {
 // ?watch= keeps Programs, Changes and the changes feed to the programs a
 // browser watches; the rail's watchlist choice waits hidden for watch.js.
 func TestWatchlist(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	_, body := e.do(c, http.MethodGet, "/programs", nil, nil)

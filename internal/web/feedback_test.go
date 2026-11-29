@@ -7,6 +7,7 @@ import (
 )
 
 func TestFeedbackPageLink(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct{ address, page, want string }{
 		{"", "/stats", ""},
 		{"hello@example.com", "/stats?visibility=public", "/feedback?from=%2Fstats%3Fvisibility%3Dpublic"},
@@ -19,6 +20,7 @@ func TestFeedbackPageLink(t *testing.T) {
 }
 
 func TestFeedbackFrom(t *testing.T) {
+	t.Parallel()
 	for raw, want := range map[string]string{
 		"/stats?visibility=public":           "/stats?visibility=public",
 		"/":                                  "/",
@@ -42,6 +44,7 @@ func TestFeedbackFrom(t *testing.T) {
 }
 
 func TestFeedbackPage(t *testing.T) {
+	t.Parallel()
 	d := newFeedbackData("hello@example.com", "/stats", true)
 	for name, tt := range map[string]struct{ got, prefix string }{
 		"mailto":  {d.Mailto, "mailto:hello@example.com?subject=HuntDeck%20Public%20feedback&body=Page%3A%20%2Fstats%0A%0A"},

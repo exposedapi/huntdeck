@@ -9,6 +9,7 @@ import (
 // trailing slash added or taken off is edited, not removed and added; one
 // with an ID keeps the usual rules.
 func TestTrailingSlashIsAnEdit(t *testing.T) {
+	t.Parallel()
 	e := newEnv(t)
 	e.fake.SetPrograms(prog("acme", false))
 	e.fake.SetScope("acme", entry("", "https://app.acme.example", true), entry("", "https://shop.acme.example/", true),

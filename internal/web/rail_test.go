@@ -8,6 +8,7 @@ import (
 
 // Active counts the filters on: not views, nor a list's default.
 func TestRailActive(t *testing.T) {
+	t.Parallel()
 	v := railView{Groups: []railGroup{
 		{Options: []railOption{{On: true, View: true}, {}}},
 		{Options: []railOption{{On: true}, {On: true, Default: true}, {On: true}}},
@@ -20,6 +21,7 @@ func TestRailActive(t *testing.T) {
 // The rail's Filters button says how many filters are on, and controls
 // the groups it folds away.
 func TestRailFoldButton(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	tests := []struct {
 		path, want string
@@ -41,6 +43,7 @@ func TestRailFoldButton(t *testing.T) {
 // Clearing filters, or dropping one, keeps the search; only its own pill
 // (or emptying the box) drops it. The views keep it too.
 func TestClearingFiltersKeepsSearch(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	tests := []struct {
 		path      string

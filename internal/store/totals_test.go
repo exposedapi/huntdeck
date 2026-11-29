@@ -11,6 +11,7 @@ import (
 // The 90-day counts start from the totals saved 90 days ago, else the
 // earliest saved; today's snapshot and ones without totals don't count.
 func TestTotalsBaseline(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	start := time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC)
 	now := start

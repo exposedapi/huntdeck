@@ -15,6 +15,7 @@ func reportAt(day int) time.Time { return time.Date(2026, 3, day, 10, 0, 0, 0, t
 // only when they were read whole, and reports what changed: a new report
 // alone, then state, severity, bounties and the program waiting.
 func TestSaveReports(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	st := newTestStore(t, nil)
 	exec(t, st, `INSERT INTO programs (id, platform, handle, name, url, private, state, offers_bounty, raw, first_seen_at, last_seen_at)
@@ -127,6 +128,7 @@ func changeKinds(ch []ReportChange) string {
 // Reports added by hand: stored with their payments, edited, deleted;
 // synced ones can't be deleted.
 func TestManualReports(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	st := newTestStore(t, nil)
 	id, err := st.AddManualReport(ctx, ReportInput{Platform: "independent", ProgramName: "Example Corp", Title: "IDOR", State: platform.ReportResolved,
@@ -166,6 +168,7 @@ func TestManualReports(t *testing.T) {
 
 // Every editable field has its update.
 func TestReportFieldUpdates(t *testing.T) {
+	t.Parallel()
 	for _, f := range EditableReportFields {
 		if reportFieldUpdates[f] == "" {
 			t.Errorf("no update for %s", f)
@@ -180,6 +183,7 @@ func TestReportFieldUpdates(t *testing.T) {
 // have been listed before, never for a muted report, and let go once
 // queued.
 func TestReportNotices(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	st := newTestStore(t, nil)
 	r1 := platform.Report{Key: "r1", ProgramName: "Acme", Title: "XSS", State: platform.ReportNew, SubmittedAt: reportAt(1)}

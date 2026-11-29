@@ -15,6 +15,7 @@ import (
 )
 
 func TestDisclosedReports(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 
@@ -74,6 +75,7 @@ func TestDisclosedReports(t *testing.T) {
 }
 
 func TestDisclosedPage(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	res, body := e.do(c, http.MethodGet, "/disclosed", nil, nil)
@@ -132,6 +134,7 @@ func TestDisclosedPage(t *testing.T) {
 }
 
 func TestAcceptedReports(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -193,6 +196,7 @@ func TestAcceptedReports(t *testing.T) {
 }
 
 func TestResolvedReports(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -256,6 +260,7 @@ func TestResolvedReports(t *testing.T) {
 }
 
 func TestPaidPage(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	ctx := context.Background()
@@ -347,6 +352,7 @@ func TestPaidPage(t *testing.T) {
 }
 
 func TestPaidSource(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		platform, handle, name, link string
 	}{
@@ -359,6 +365,80 @@ func TestPaidSource(t *testing.T) {
 		name, link := paidSource(store.ProgramRef{Platform: tt.platform, Handle: tt.handle})
 		if name != tt.name || link != tt.link {
 			t.Errorf("%s/%s: %q %q, want %q %q", tt.platform, tt.handle, name, link, tt.name, tt.link)
+		}
+	}
+}
+
+// A disclosed report whose resolution wasn't seen is dated by its
+// disclosure: how long it took to be paid isn't known.
+func TestPaidByDisclosure(t *testing.T) {
+	t.Parallel()
+	e := newTestEnv(t)
+	c := e.client()
+	_, body := e.do(c, http.MethodGet, "/api/v1/paid", nil, nil)
+	var out struct {
+		Reports []struct {
+			ID           string `json:"id"`
+			ByDisclosure bool   `json:"paid_at_is_disclosure"`
+			Days         *int   `json:"days_to_paid"`
+		} `json:"reports"`
+	}
+	if err := json.Unmarshal([]byte(body), &out); err != nil {
+		t.Fatal(err)
+	}
+	if len(out.Reports) != 1 || out.Reports[0].ID != "101" || !out.Reports[0].ByDisclosure || out.Reports[0].Days != nil {
+		t.Errorf("api: %s", body)
+	}
+	_, body = e.do(c, http.MethodGet, "/paid", nil, nil)
+	for _, want := range []string{"Not known: the platform shows when it was disclosed", "when it was paid isn"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("page lacks %q", want)
+		}
+	}
+}
+
+// An undisclosed report dated by its resolution was paid on or before it:
+// Took is the most it took.
+func TestPaidByResolution(t *testing.T) {
+	t.Parallel()
+	e := newTestEnv(t)
+	c := e.client()
+	now := time.Now().UTC()
+	at := func(daysAgo int) time.Time { return now.Add(-time.Duration(daysAgo) * 24 * time.Hour) }
+	sub := at(400)
+	e.fake.SetResolutions(platform.Resolution{ID: "205", ProgramHandle: "acme", SubmittedAt: &sub, ActivityAt: at(10), Action: platform.ActionResolved, Bounty: ptrTo(100.0)})
+	if _, err := e.syncer.Poll(context.Background(), e.fake, syncer.Options{Mode: syncer.ModeFull, Trigger: "manual"}); err != nil {
+		t.Fatal(err)
+	}
+	_, body := e.do(c, http.MethodGet, "/api/v1/paid?q=acme&sort=took", nil, nil)
+	var out struct {
+		Reports []struct {
+			ID         string `json:"id"`
+			Resolution bool   `json:"paid_at_is_resolution"`
+			Days       *int   `json:"days_to_paid"`
+		} `json:"reports"`
+	}
+	if err := json.Unmarshal([]byte(body), &out); err != nil {
+		t.Fatal(err)
+	}
+	var found bool
+	for _, r := range out.Reports {
+		if r.ID == "205" {
+			found = true
+			if !r.Resolution || r.Days == nil || *r.Days != 390 {
+				t.Errorf("205: %+v", r)
+			}
+		} else if r.Resolution {
+			t.Errorf("%s marked dated by its resolution", r.ID)
+		}
+	}
+	if !found {
+		t.Fatalf("205 not listed: %s", body)
+	}
+	_, body = e.do(c, http.MethodGet, "/paid", nil, nil)
+	for _, want := range []string{"≤ 390d", ": paid on or before"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("page lacks %q", want)
 		}
 	}
 }

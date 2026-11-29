@@ -109,6 +109,7 @@ func listFixture(t *testing.T) (*Store, time.Time) {
 }
 
 func TestProgramListFilters(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s, now := listFixture(t)
 	tests := []struct {
@@ -199,6 +200,7 @@ func TestProgramListFilters(t *testing.T) {
 // A facet's count is what choosing it would show: the filter with the
 // facet's own group set to it.
 func TestProgramFacets(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s, _ := listFixture(t)
 	f := ProgramFilter{BountyOnly: true, MinBounty: 5000}
@@ -233,6 +235,7 @@ func TestProgramFacets(t *testing.T) {
 // ReportTimes lists resolution dates for programs whose reports are listed,
 // and nothing for the rest.
 func TestReportTimes(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s, now := listFixture(t)
 	ids := map[string]int64{}
@@ -265,6 +268,7 @@ func TestReportTimes(t *testing.T) {
 // the average payout where only those are published (marked an estimate);
 // sorting by it ranks both together, programs without either last.
 func TestPaidAll(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s, _ := listFixture(t)
 	f := func(v float64) *float64 { return &v }
@@ -315,6 +319,7 @@ func TestPaidAll(t *testing.T) {
 // payout estimate it; it sorts with published figures. A listing that
 // started inside the 90 days estimates nothing.
 func TestPaid90Estimate(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s, now := listFixture(t)
 	f := func(v float64) *float64 { return &v }
@@ -386,6 +391,7 @@ func TestPaid90Estimate(t *testing.T) {
 // accepted ones, valid reports in 90 days are estimated as reports received
 // in 90 days × the share accepted, and sort with counted ones.
 func TestValid90Estimate(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s, _ := listFixture(t)
 	n := func(v int) *int { return &v }
@@ -434,6 +440,7 @@ func TestValid90Estimate(t *testing.T) {
 // each other's A to Z, each biggest first (turned around, each smallest
 // first, the groups as they were); none last; ties A to Z.
 func TestProgramListMoneyByCurrency(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s := newTestStore(t, nil)
 	f := func(v float64) *float64 { return &v }

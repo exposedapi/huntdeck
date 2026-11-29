@@ -15,6 +15,7 @@ import (
 // date, one that leaves the list is accepted then, and a list that can't
 // be read changes nothing.
 func TestPendingInvites(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	e := newEnv(t)
 	e.seed() // acme public, globex a private invite

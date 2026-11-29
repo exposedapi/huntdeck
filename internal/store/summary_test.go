@@ -13,6 +13,7 @@ import (
 // Targets page count them by default (open, not ignored), and private
 // invites as the Programs list counts them with every status.
 func TestSummaryMatchesTheListedPages(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	s := newTestStore(t, nil)
 	programs := []struct {

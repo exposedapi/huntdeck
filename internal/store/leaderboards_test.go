@@ -15,6 +15,7 @@ import (
 // valid reports per month up to the first saved accepted total: by the
 // program's points where it shows them, else by its researchers.
 func TestLeaderboardEstimates(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 10, 15, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })

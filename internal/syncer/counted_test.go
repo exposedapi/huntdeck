@@ -9,6 +9,7 @@ import (
 )
 
 func TestCount90d(t *testing.T) {
+	t.Parallel()
 	i := func(n int) *int { return &n }
 	f := func(v float64) *float64 { return &v }
 	tests := []struct {
@@ -83,6 +84,7 @@ func TestCount90d(t *testing.T) {
 // Bugcrowd programs that keep CrowdStream to themselves: paid in 90 days is
 // the rise in rewarded reports × the average payout.
 func TestCountRewarded90d(t *testing.T) {
+	t.Parallel()
 	i := func(n int) *int { return &n }
 	f := func(v float64) *float64 { return &v }
 	tests := []struct {
@@ -125,6 +127,7 @@ func TestCountRewarded90d(t *testing.T) {
 }
 
 func TestCleanName(t *testing.T) {
+	t.Parallel()
 	for in, want := range map[string]string{" Esteé  Lauder": "Esteé Lauder", "MoonPay ": "MoonPay", "Acme\tCorp": "Acme Corp", "Acme": "Acme"} {
 		if got := cleanName(in); got != want {
 			t.Errorf("cleanName(%q) = %q, want %q", in, got, want)

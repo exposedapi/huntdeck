@@ -17,6 +17,7 @@ import (
 )
 
 func TestNoVNC(t *testing.T) {
+	t.Parallel()
 	// A VNC server that echoes, and a noVNC page with an inline script.
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {

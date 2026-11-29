@@ -21,6 +21,7 @@ import (
 // openapi.json, with a summary, an id and a known tag, and the spec has no
 // operation the server doesn't serve.
 func TestOpenAPIDocumentsEveryRoute(t *testing.T) {
+	t.Parallel()
 	o, err := loadOpenAPI()
 	if err != nil {
 		t.Fatal(err)
@@ -82,6 +83,7 @@ func TestOpenAPIDocumentsEveryRoute(t *testing.T) {
 // every required key there, no key it doesn't know, types right (a list
 // that comes back null where the schema says array fails).
 func TestAPIResponsesFitSchemas(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	e.addReports(t)
 	c := e.client()
@@ -290,6 +292,7 @@ func jsonType(v any) string {
 // TestOpenAPIValuesMatchCode: the values the spec lists for a parameter
 // are the ones the code takes.
 func TestOpenAPIValuesMatchCode(t *testing.T) {
+	t.Parallel()
 	o, err := loadOpenAPI()
 	if err != nil {
 		t.Fatal(err)
@@ -336,6 +339,7 @@ func TestOpenAPIValuesMatchCode(t *testing.T) {
 // TestAPIPage: the page lists every operation, and the old settings tab
 // sends its links there.
 func TestAPIPage(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	res, body := e.do(c, "GET", "/api", nil, nil)

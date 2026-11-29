@@ -22,8 +22,8 @@
       <th class="c-report">Report</th>
       <th class="c-sev" title="Bugcrowd's priorities as severities: P1 critical, P2 high, P3 medium, P4 low, P5 none">Severity</th>
       <th class="c-bounty num"><a class="sort{{if eq .Filter.Sort "bounty"}} on{{end}}" href="{{.SortURL "bounty"}}">Bounty</a></th>
-      <th class="c-took num"><a class="sort{{if eq .Filter.Sort "took"}} on{{end}}" href="{{.SortURL "took"}}" title="Days from submission to resolved (HackerOne) or accepted (Bugcrowd). A program that pays at triage paid sooner">Took</a></th>
-      <th class="c-date"><a class="sort{{if eq .Filter.Sort "new"}} on{{end}}" href="{{.SortURL "new"}}" title="Resolved, or the bounty awarded after it (HackerOne); accepted (Bugcrowd). A program that pays at triage paid sooner">Paid</a></th>
+      <th class="c-took num"><a class="sort{{if eq .Filter.Sort "took"}} on{{end}}" href="{{.SortURL "took"}}" title="Days from submission to the date under Paid. ≤ marks an undisclosed HackerOne report dated by its resolution: it was paid on or before, so it took at most that. Longest first lists known payment dates, then the ≤ ones">Took</a></th>
+      <th class="c-date"><a class="sort{{if eq .Filter.Sort "new"}} on{{end}}" href="{{.SortURL "new"}}" title="A disclosed HackerOne report: its first bounty awarded, from its timeline. Undisclosed: its latest bounty awarded, or its resolution, which it was paid on or before. Bugcrowd: accepted">Paid</a></th>
     </tr></thead>
     <tbody>
     {{range .Rows}}{{$r := .}}
@@ -32,8 +32,8 @@
         <td class="c-report"{{if .Disclosed}} title="{{.Title}}{{with .Reporter}}&#10;by {{.}}{{end}}"{{end}}>{{if .Disclosed}}<a class="link" href="{{.URL}}" target="_blank" rel="noopener noreferrer nofollow">{{.Title}}</a>{{else if $.Data.SourceURL .}}<a class="link" href="{{$.Data.SourceURL $r}}" target="_blank" rel="noopener noreferrer nofollow" title="Not disclosed: the platform shows the bounty, not the report. Opens {{$.Data.SourceName $r}}">Not disclosed</a>{{else}}<span class="muted" title="The platform shows the bounty, not the report">Not disclosed</span>{{end}}{{with .Reporter}} <span class="muted small">by {{.}}</span>{{end}}</td>
         <td class="c-sev">{{with .SevKey}}<span class="sev {{.}}"{{if not $r.Severity}} title="Bugcrowd P{{$r.Priority}}"{{end}}>{{.}}</span>{{else}}<span class="zero">—</span>{{end}}</td>
         <td class="c-bounty num nowrap" data-label="Bounty">{{with amount .Bounty .Currency}}<span title="{{amountFull $r.Bounty $r.Currency}}">{{.}}</span>{{else}}<span class="zero" title="Bounty paid; the program doesn't show how much">—</span>{{end}}</td>
-        <td class="c-took num" data-label="Took">{{if ge .Days 0}}{{num .Days}}d{{else}}<span class="zero" title="Submission date not shown">—</span>{{end}}</td>
-        <td class="c-date nowrap"><span class="when{{if fresh .PaidAt}} fresh{{end}}" title="paid {{datetime .PaidAt}}{{with .SubmittedAt}}&#10;submitted {{datetime .}}{{end}}">{{date .PaidAt}}</span></td>
+        <td class="c-took num" data-label="Took">{{if ge .Days 0}}{{if .ByResolution}}<span title="At most: dated by its resolution, and it was paid on or before">≤ {{num .Days}}d</span>{{else}}{{num .Days}}d{{end}}{{else if .ByDisclosure}}<span class="zero" title="Not known: the platform shows when it was disclosed, not when it was paid">—</span>{{else}}<span class="zero" title="Submission date not shown">—</span>{{end}}</td>
+        <td class="c-date nowrap"><span class="when{{if fresh .PaidAt}} fresh{{end}}" title="{{if .ByDisclosure}}disclosed {{datetime .PaidAt}}: when it was paid isn't shown, only that it was{{else if .ByResolution}}resolved {{datetime .PaidAt}}: paid on or before{{else}}paid {{datetime .PaidAt}}{{end}}{{with .SubmittedAt}}&#10;submitted {{datetime .}}{{end}}">{{date .PaidAt}}</span></td>
       </tr>
     {{end}}
     </tbody>

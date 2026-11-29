@@ -9,6 +9,7 @@ import (
 )
 
 func TestBackfillCounted(t *testing.T) {
+	t.Parallel()
 	day := func(n int) time.Time { return time.Date(2026, 10, 28+n, 10, 0, 0, 0, time.UTC) }
 	totals := []store.DayValue{{At: day(0), Value: 1000}, {At: day(1), Value: 1002}, {At: day(2), Value: 1004},
 		{At: day(3), Value: 1006}, {At: day(4), Value: 1010}, {At: day(5), Value: 1012}}
@@ -46,6 +47,7 @@ func TestBackfillCounted(t *testing.T) {
 }
 
 func TestValidDays(t *testing.T) {
+	t.Parallel()
 	day := func(n int) time.Time { return time.Date(2026, 11, 1+n, 6, 0, 0, 0, time.UTC) }
 	received := []store.DayValue{{At: day(0), Value: 100}, {At: day(1), Value: 120}, {At: day(2), Value: 110}}
 	total := []store.DayValue{{At: day(1).Add(time.Hour), Value: 1000}, {At: day(2), Value: 1000}}

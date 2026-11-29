@@ -2479,7 +2479,7 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Order: `new` (paid, newest first; the default), `bounty` (biggest first) or `took` (longest from submission to paid first).",
+            "description": "Order: `new` (paid, newest first; the default), `bounty` (biggest first) or `took` (longest from submission to paid first: reports whose payment date is known, then those dated by their resolution, flagged `paid_at_is_resolution`, then those with no known time).",
             "schema": {
               "type": "string",
               "enum": [

@@ -13,6 +13,7 @@ import (
 // Only a signed-out seed's database, holding nothing private or of an
 // account's, passes the read-only check.
 func TestCheckSignedOut(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	migs, err := db.Migrations()
 	if err != nil {

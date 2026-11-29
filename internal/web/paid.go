@@ -214,7 +214,7 @@ func (s *server) apiPaid(w http.ResponseWriter, r *http.Request) {
 	}
 	out := apiPaidListJSON{Total: total, Reports: []apiPaidRow{}}
 	for _, p := range rows {
-		row := apiPaidRow{ID: p.ReportID, Bounty: p.Bounty, Currency: p.Currency, PaidAt: p.PaidAt, SubmittedAt: p.SubmittedAt,
+		row := apiPaidRow{ID: p.ReportID, Bounty: p.Bounty, Currency: p.Currency, PaidAt: p.PaidAt, PaidAtDisclosed: p.ByDisclosure, PaidAtResolution: p.ByResolution, SubmittedAt: p.SubmittedAt,
 			Reporter: p.Reporter, Disclosed: p.Disclosed(), Title: p.Title, URL: p.URL, Severity: p.Severity,
 			Program: refJSON(p.Program)}
 		if d := p.Days(); d >= 0 {

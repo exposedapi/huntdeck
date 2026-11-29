@@ -15,6 +15,7 @@ import (
 // a program that paused once and came back keeps both, and only its
 // reopening counts as back open.
 func TestCollapseFlips(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })
@@ -94,6 +95,7 @@ func TestCollapseFlips(t *testing.T) {
 // The flip-flop SQL written out in flipsUpTo and resumedAt matches
 // FlipFlops and FlipWindow.
 func TestFlipSQL(t *testing.T) {
+	t.Parallel()
 	days := fmt.Sprintf("'-%d days'", int(FlipWindow.Hours()/24))
 	if !strings.Contains(flipsUpTo, days) || !strings.Contains(flipsAround, days) || !strings.Contains(flipsAround, strings.Replace(days, "-", "+", 1)) ||
 		!strings.Contains(resumedAt, fmt.Sprintf("< %d)", FlipFlops)) {
@@ -104,6 +106,7 @@ func TestFlipSQL(t *testing.T) {
 // LongPauses finds a flip-flopping program's pause once it has lasted, and
 // not before, nor once it's notified, nor a pause that wasn't held back.
 func TestLongPauses(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })
@@ -166,6 +169,7 @@ func TestLongPauses(t *testing.T) {
 // State changes split by where the program went, in the list and its
 // counts.
 func TestStateChangesByDirection(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 5, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })

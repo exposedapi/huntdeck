@@ -10,6 +10,7 @@ import (
 )
 
 func TestSignInLines(t *testing.T) {
+	t.Parallel()
 	ago := func(d time.Duration) *time.Time { v := time.Now().Add(-d); return &v }
 	runs := []store.Run{{Platform: "p", Mode: "quick", Status: store.RunOK, StartedAt: time.Now().Add(-time.Hour)},
 		{Platform: "p", Mode: "full", Status: store.RunFailed, StartedAt: time.Now()}}

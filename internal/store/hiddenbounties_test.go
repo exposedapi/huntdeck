@@ -12,6 +12,7 @@ import (
 // counted at its average bounty, marked estimated; one that shows amounts
 // keeps only what it shows.
 func TestHiddenBountiesAreEstimated(t *testing.T) {
+	t.Parallel()
 	ctx := context.Background()
 	now := time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)
 	s := newTestStore(t, func() time.Time { return now })

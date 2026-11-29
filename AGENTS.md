@@ -213,6 +213,11 @@ to the container. If you couldn't run something, say so.
   second identical poll yields zero changes". Live tests against real
   platforms are opt-in (`HUNTDECK_LIVE_TESTS=1`) and never part of
   `make check`.
+- Keep tests fast: each calls `t.Parallel()` unless it depends on
+  wall-clock timing (say why in a comment), and a test needing a database
+  takes a copy of one migrated once per run (`internal/db/dbtest`; the web
+  package's `newTestEnv` copies its polled one). The full race suite takes
+  about a minute.
 
 New platform: [docs/adding-a-platform.md](docs/adding-a-platform.md) lists
 every place one is wired in; for programs only, a

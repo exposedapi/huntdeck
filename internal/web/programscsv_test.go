@@ -11,6 +11,7 @@ import (
 // The Programs list as CSV: its filters, every matching program, and the
 // columns asked for, money's currency once.
 func TestProgramsCSV(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	read := func(path string) [][]string {

@@ -11,6 +11,7 @@ import (
 // A running poll shows its step, count, time left and last activity, and
 // says when it has done nothing for a while; the panel reloads itself.
 func TestRunningPollProgress(t *testing.T) {
+	t.Parallel()
 	var prog RunProgress
 	e := newTestEnv(t, func(d *Deps) {
 		d.Progress = func(int64) (RunProgress, bool) { return prog, true }

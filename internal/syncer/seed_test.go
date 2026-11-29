@@ -15,6 +15,7 @@ import (
 // baseline, so changes since the seed are recorded, while the user's own
 // private invites (never in seeds) arrive quietly with the first listing.
 func TestPollsCarryOnFromASeed(t *testing.T) {
+	t.Parallel()
 	src := newEnv(t)
 	src.seed() // acme is public, globex a private invite
 	src.poll(ModeFull, 0)
@@ -52,6 +53,7 @@ func TestPollsCarryOnFromASeed(t *testing.T) {
 // A program that was private and is public now stays out of seeds however
 // it went public, so its scope from its private days isn't handed out.
 func TestOncePrivateProgramsStayOutOfSeeds(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name string
 		run  func(e *env) store.Run // returns the run globex went public in

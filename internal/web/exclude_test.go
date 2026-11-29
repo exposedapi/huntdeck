@@ -8,6 +8,7 @@ import (
 )
 
 func TestSearchTerms(t *testing.T) {
+	t.Parallel()
 	for _, tt := range []struct {
 		q, not, find string
 		exclude      []string
@@ -28,6 +29,7 @@ func TestSearchTerms(t *testing.T) {
 // Programs leaves out names with excluded words, from the search's -words
 // or the field beside it, and its views keep them.
 func TestProgramsExclude(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	count := func(path string) (int, string) {
@@ -54,6 +56,7 @@ func TestProgramsExclude(t *testing.T) {
 }
 
 func TestMinBounty(t *testing.T) {
+	t.Parallel()
 	for in, want := range map[string]float64{"5000": 5000, "2.5k": 2500, "2,500": 2500, "$750": 750, "": 0, "-5": 0, "abc": 0, "1e12": maxMinBounty, "NaN": 0} {
 		if got := minBounty(in); got != want {
 			t.Errorf("minBounty(%q) = %v, want %v", in, got, want)
@@ -64,6 +67,7 @@ func TestMinBounty(t *testing.T) {
 // A minimum bounty of one's own sits beside the chips, as a pill, and
 // views keep it: Quiet programs paying 2.5k or more.
 func TestProgramsCustomMinBounty(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	_, body := e.do(e.client(), http.MethodGet, "/programs?top=2.5k&bounty=1&sort=quiet", nil, nil)
 	for _, want := range []string{`<form class="fform" method="get" action="/programs">`, `name="top" value="2500"`,

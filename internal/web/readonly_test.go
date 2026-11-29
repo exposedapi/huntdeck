@@ -14,6 +14,7 @@ import (
 // A read-only copy serves the platform data but nothing that changes
 // anything, and none of the user's own pages.
 func TestReadOnly(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t, func(d *Deps) { d.ReadOnly = true })
 	c := e.client()
 	tests := []struct {
@@ -105,6 +106,7 @@ func TestReadOnly(t *testing.T) {
 // A read-only copy's Settings show every account field empty, even when
 // it's handed the account's settings: nothing of them reaches a page.
 func TestReadOnlyAccountsEmpty(t *testing.T) {
+	t.Parallel()
 	env := map[string]string{"H1_USERNAME": "hunter-handle", "IT_TOKEN": "secret-token", "BC_PUBLIC_ONLY": "true"}
 	src := config.Source{
 		LookupEnv: func(k string) (string, bool) { v, ok := env[k]; return v, ok },
@@ -130,6 +132,7 @@ func TestReadOnlyAccountsEmpty(t *testing.T) {
 // A read-only copy's API page lists what it serves, and says how to call
 // it from a script.
 func TestReadOnlyAPIPage(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t, func(d *Deps) { d.ReadOnly = true })
 	_, body := e.do(e.client(), http.MethodGet, "/api", nil, nil)
 	for _, want := range []string{"get a challenge from a terminal", `<code>/api/v1/programs</code>`, `<span class="mth post">POST</span><code>/api/v1/match</code>`} {

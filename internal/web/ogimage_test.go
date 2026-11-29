@@ -11,6 +11,7 @@ import (
 )
 
 func TestOGCard(t *testing.T) {
+	t.Parallel()
 	top, paid := 5000.0, 12345.0
 	for _, tt := range []struct {
 		name string
@@ -43,6 +44,7 @@ func TestOGCard(t *testing.T) {
 
 // Public programs have a share image; private ones and unknown ones none.
 func TestProgramOGImage(t *testing.T) {
+	t.Parallel()
 	e := newTestEnv(t)
 	c := e.client()
 	for path, want := range map[string]int{
